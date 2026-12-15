@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etucho | Sizin için yenileniyoruz</title>
+<meta name="description" content="Etucho; markalar için büyüme stratejisi, dijital reklam ve yazılım üreten ajans. Yeni sitemiz çok yakında.">
+<meta name="theme-color" content="#16112B">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="Etucho | Sizin için yenileniyoruz">
+<meta property="og:description" content="Büyüme stratejisi, dijital reklam ve yazılım. Yeni sitemiz çok yakında.">
+<meta property="og:image" content="https://etucho.com/assets/og.png">
+<meta property="og:url" content="https://etucho.com/">
+<link rel="preload" href="/assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";src:url(/assets/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter Display";src:url(/assets/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#16112B;--violet:#7654D8;--soft:#A994F0;--lav:#EEE9FC;--muted:#B9AEE0;--line:#2E2650}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:#fff;
+  font:400 1.0625rem/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+.bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.bg::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-22vmax;top:-26vmax;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(118,84,216,.55),rgba(118,84,216,0))}
+.bg svg{position:absolute;right:-12vmax;top:-12vmax;width:62vmax;height:62vmax;opacity:.5}
+.wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,48px)}
+header{display:flex;align-items:center}
+header img{height:36px;width:auto}
+main{flex:1;display:flex;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:22px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--soft);border-radius:2px}
+.stork{display:block;width:clamp(240px,30vw,400px);margin:0 0 18px -10px}
+.stork img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:no-preference){
+  .stork{animation:fly-in 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .stork img{animation:bob 3.4s ease-in-out 1.8s infinite}
+  @keyframes fly-in{from{opacity:0;transform:translate(-140px,40px) rotate(-4deg)}to{opacity:1;transform:none}}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+}
+h1{font-family:"Inter Display","Inter",system-ui,sans-serif;font-weight:700;font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.03em;max-width:12ch;text-wrap:balance}
+h1 span{color:var(--soft)}
+.lead{margin-top:20px;max-width:36rem;color:var(--muted);font-size:clamp(1.0625rem,1.6vw,1.25rem);text-wrap:pretty}
+.services{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.services li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.9375rem;color:var(--lav);background:rgba(255,255,255,.03)}
+.contact{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.contact p{color:var(--muted);font-size:.9375rem;width:100%}
+.contact a{color:#fff;text-decoration:none;font-weight:400;border-bottom:1px solid var(--violet);padding-bottom:2px;transition:border-color .2s,color .2s}
+.contact a:hover,.contact a:focus-visible{color:var(--lav);border-color:var(--soft)}
+a:focus-visible{outline:2px solid var(--soft);outline-offset:4px;border-radius:2px}
+footer{color:#7E73A8;font-size:.8125rem}
+footer .wrap{padding-top:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:no-preference){
+  .bg svg{animation:spin 120s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 200 200" fill="none" stroke="#A994F0">
+    <circle cx="100" cy="100" r="30" stroke-opacity=".35"/>
+    <circle cx="100" cy="100" r="50" stroke-opacity=".25"/>
+    <circle cx="100" cy="100" r="70" stroke-opacity=".18" stroke-dasharray="2 4"/>
+    <circle cx="100" cy="100" r="92" stroke-opacity=".12"/>
+    <circle cx="150" cy="65" r="2.2" fill="#A994F0" stroke="none" fill-opacity=".8"/>
+    <circle cx="35" cy="142" r="1.6" fill="#A994F0" stroke="none" fill-opacity=".6"/>
+  </svg>
+</div>
+<header class="wrap"><img src="/assets/logo.svg" alt="etucho." width="110" height="36"></header>
+<main>
+  <div class="wrap">
+    <picture class="stork"><source srcset="/assets/leylek.webp" type="image/webp"><img src="/assets/leylek.png" width="900" height="564" alt="Ağzında Etucho bohçası taşıyan leylek" fetchpriority="high"></picture>
+    <h1>Sizin için <span>yenileniyoruz.</span></h1>
+    <p class="lead">Markaların büyümesi için strateji, reklam ve yazılımı bir araya getirdiğimiz yeni sitemizi hazırlıyoruz. Çok yakında buradayız.</p>
+    <ul class="services" aria-label="Hizmetlerimiz">
+      <li>Büyüme stratejisi</li>
+      <li>Dijital reklam</li>
+      <li>Yazılım</li>
+    </ul>
+    <div class="contact">
+      <p>Beklemek istemiyorsanız bize hemen yazın:</p>
+      <a href="mailto:talha@etucho.com">talha@etucho.com</a>
+      <a href="mailto:eren@etucho.com">eren@etucho.com</a>
+    </div>
+  </div>
+</main>
+<footer><div class="wrap"><span>© 2026 Etucho</span><span>etucho.com</span></div></footer>
+</body>
+</html>
