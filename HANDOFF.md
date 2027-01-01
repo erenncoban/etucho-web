@@ -28,21 +28,21 @@ Form adresi boş olduğu sürece site WhatsApp'a yönlendirir. Yani siteyi önce
 
 ## 2. Tasarım
 
-**Fikir:** beyaz, ferah bir sayfa ve tek bir pencere: sağda İzmir Saat Kulesi sahnesi. Sahne yazının arkasında beyaza karışır, yağmur ve kar başlığa çarpmaya devam eder. Sahne İzmir saatini izlediği için gece koyudur. Tek sıcak renk kordondaki lambaların ışığından gelir ve yalnızca eylemde, seçili durumda ve sonuç sayılarında kullanılır.
+**Fikir:** beyaz, ferah bir sayfa ve tek bir pencere: sağda İzmir Saat Kulesi sahnesi. Sahne yazının arkasında beyaza karışır, yağmur ve kar başlığa çarpmaya devam eder. Sahne İzmir saatini izlediği için gece koyudur. Renkler marka rehberinden gelir (`etucho-marka-rehberi.pdf`, v1). Mor yalnızca eylemde, seçili durumda ve sonuç sayılarında kullanılır.
 
 ### Renk tokenları (`assets/css/site.css`, `:root`)
 
 | Token | Değer | Kullanım |
 |---|---|---|
 | `--zemin` / `--ton` / `--dip` | `#FFFFFF` / `#F9FAFB` / `#F3F4F6` | Bölüm zeminleri, dönüşümlü; `--zemin` form alanlarının da zemini |
-| `--levha` / `--levha-2` | `#F9FAFB` / `#F3F4F6` | Kart / seçili kart. Gri bölümlerde kartlar beyaza döner |
-| `--cizgi` / `--kenarlik` | `#E5E7EB` / `#7B8794` | Kart kenarı ve ayırıcı / form alanı ve düğme kenarı |
-| `--metin` / `--soluk` | `#111827` / `#4B5563` | Yazı / ikincil yazı |
-| `--lamba` / `--lamba-2` | `#F2A85C` / `#FFBE7A` | Ana düğme dolgusu / üzerine gelme |
-| `--vurgu` | `#B45309` | Aynı sıcak rengin yazı, simge ve çizgi tonu (beyazda 5:1) |
+| `--levha` / `--levha-2` | `#F9FAFB` / `#EEE9FC` | Kart / seçili kart ve panel (Lavanta). Gri bölümlerde kartlar beyaza döner |
+| `--cizgi` / `--kenarlik` | `#E4DFF2` / `#857DA3` | Kart kenarı ve ayırıcı / form alanı ve düğme kenarı |
+| `--metin` / `--soluk` | `#16112B` / `#544D6B` | Yazı (Gece Mürekkebi) / ikincil yazı |
+| `--mor` / `--mor-2` | `#7654D8` / `#4B2FB0` | Etucho Moru / Derin Mor: ana düğme dolgusu / üzerine gelme |
+| `--vurgu` | `#7654D8` | Yazı, simge ve çizgide mor (beyazda 5,3:1). Lavanta üstünde küçük yazıda `--mor-2` |
 | `--hata` | `#B42318` | Form hatası |
 
-Logo sitede tek renkli kullanılır (koyu zemin, beyaz harf, turuncu nokta). Sekme simgesi marka moruyla kalmıştır.
+Logo rehberdeki yatay logonun kendisidir: mor ikon, koyu yazı, mor nokta. Yeşil (`#C8F169`) açık zeminde yalnızca ikonun içindeki noktadır; düğme, yazı ya da zemin olarak kullanılmaz. `--cizgi`, `--kenarlik` ve `--soluk` rehberde yoktur, Gece ve Lavanta tonlarından türetildi.
 
 ### Yazı tokenları
 
