@@ -11,6 +11,8 @@ Etucho'nun tek sayfalık sitesi. Açılış sahnesi İzmir'in havasını izler: 
 | `assets/js/site.js` | Menü, teşhis, hesap cümlesi, talep formları |
 | `assets/js/referanslar.js`, `assets/data/referanslar.json` | Referanslar |
 | `scripts/meta.ts` | Sayfa başlıkları ve paylaşım etiketleri; `npm run build` HTML'e yazar |
+| `assets/js/cerez.js` | Çerez onayı, izinli betikler |
+| `assets/js/bildirim.js`, `assets/data/aktivite.json` | Çıkış teklifi ve aktivite bildirimleri |
 | `assets/js/hesap.js` | Fiyat hesaplayıcı |
 | `assets/js/fiyatlar.js`, `assets/data/pricing.json` | Fiyatlar. İkisini birlikte değiştirin; hizmet listesindeki "başlar" fiyatları `index.html` içindedir |
 

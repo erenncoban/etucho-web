@@ -28,21 +28,21 @@ Form adresi boş olduğu sürece site WhatsApp'a yönlendirir. Yani siteyi önce
 
 ## 2. Tasarım
 
-**Fikir:** İzmir'de yağmurlu bir sahil akşamı. Açılış ekranını Saat Kulesi sahnesi doldurur; sayfanın kalanı koyu arduvaz zemin, buz beyazı yazı ve tek bir sıcak renktir. O renk kordondaki lambaların ışığından gelir ve yalnızca eylemde, seçili durumda ve sonuç sayılarında kullanılır.
+**Fikir:** beyaz, ferah bir sayfa ve tek bir pencere: sağda İzmir Saat Kulesi sahnesi. Sahne yazının arkasında beyaza karışır, yağmur ve kar başlığa çarpmaya devam eder. Sahne İzmir saatini izlediği için gece koyudur. Tek sıcak renk kordondaki lambaların ışığından gelir ve yalnızca eylemde, seçili durumda ve sonuç sayılarında kullanılır.
 
 ### Renk tokenları (`assets/css/site.css`, `:root`)
 
 | Token | Değer | Kullanım |
 |---|---|---|
-| `--dip` | `#0A121C` | Referans bölümü, fiyat kartı, alt bilgi |
-| `--zemin` / `--ton` | `#0F1A27` / `#142233` | Bölüm zeminleri, dönüşümlü; `--zemin` form alanlarının da zemini |
-| `--levha` / `--levha-2` | `#1A2B3F` / `#22374F` | Kart / üzerine gelinen ya da seçili kart |
-| `--cizgi` / `--kenarlik` | `#31485F` / `#6C859E` | Ayırıcı / form alanı ve düğme kenarı |
-| `--metin` / `--soluk` | `#EDF3F8` / `#AFC0D0` | Yazı / ikincil yazı |
-| `--lamba` / `--lamba-2` | `#F2A85C` / `#FFC07D` | Ana düğme, seçim, sonuç sayısı / üzerine gelme |
-| `--hata` | `#FFA69C` | Form hatası |
+| `--zemin` / `--ton` / `--dip` | `#FFFFFF` / `#F9FAFB` / `#F3F4F6` | Bölüm zeminleri, dönüşümlü; `--zemin` form alanlarının da zemini |
+| `--levha` / `--levha-2` | `#F9FAFB` / `#F3F4F6` | Kart / seçili kart. Gri bölümlerde kartlar beyaza döner |
+| `--cizgi` / `--kenarlik` | `#E5E7EB` / `#7B8794` | Kart kenarı ve ayırıcı / form alanı ve düğme kenarı |
+| `--metin` / `--soluk` | `#111827` / `#4B5563` | Yazı / ikincil yazı |
+| `--lamba` / `--lamba-2` | `#F2A85C` / `#FFBE7A` | Ana düğme dolgusu / üzerine gelme |
+| `--vurgu` | `#B45309` | Aynı sıcak rengin yazı, simge ve çizgi tonu (beyazda 5:1) |
+| `--hata` | `#B42318` | Form hatası |
 
-Logo sitede tek renkli kullanılır (buz beyazı, turuncu nokta). Sekme simgesi marka moruyla kalmıştır.
+Logo sitede tek renkli kullanılır (koyu zemin, beyaz harf, turuncu nokta). Sekme simgesi marka moruyla kalmıştır.
 
 ### Yazı tokenları
 
@@ -59,7 +59,7 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 ### Boşluk, hareket, kırılımlar
 
 - Boşluk: `--b1` 8, `--b2` 16, `--b3` 24, `--b4` 32, `--b5` 56 px; `--bolum` 80–144 px. İçerik en çok 1200 px. Köşe: düğme ve alan `--r1` 8 px, kart `--r2` 14 px.
-- Hareket: `--gecis` 200 ms (renk, kenar), 260 ms (kart kalkması, sekme çizgisi), 300 ms (süzgeç ve hizmet kartlarının yer değiştirmesi), eğri `--cik`. "Hareketi azalt" tercihi açıksa hepsi durur.
+- Hareket: `--gecis` 200 ms (renk, kenar), 260 ms (kart kalkması, sekme çizgisi), 300 ms (süzgeç ve hizmet kartlarının yer değiştirmesi), eğri `--cik`. Bölümler ekrana girerken soluklaşarak belirir, sayfalar arası geçiş de soluklaşmadır. "Hareketi azalt" tercihi açıksa hepsi durur.
 
 | Genişlik | Değişen |
 |---|---|
@@ -75,7 +75,10 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 | Açılış `#acilis` | `sahne.js`, `hava.js` | 7 hava, gündüz/gece. Veri yoksa bulutlu. WebGL yoksa düz gökyüzü. Yıldırım 12–24 saniyede bir. Ses ancak ziyaretçi açarsa |
 | Hava daveti `#mesaj` | `site.js` `DAVET`, `SICAK` | Ana düğmenin üstünde. Yağmur, fırtına, kar ve 30 derece üstünde online görüşmeye, diğer havalarda kahveye çağırır. Veri yoksa "Kahve eşliğinde ya da online, 30 dakikada tanışalım." |
 | WhatsApp düğmesi `.wa` | Üç sayfanın sonunda | Sağ altta sabit, `0531 831 37 84`. 900 px altında alt eylem çubuğunun sağında durur |
-| Randevu kartı `#randevu` | `index.html` | Google Takvim iframe'i, yaklaşınca yüklenir. Açılmazsa yeni sekme bağlantısı |
+| Randevu kartı `#randevu` | `index.html` | Google Takvim iframe'i. Google çerez (NID) yerleştirdiği için çerez izni varsa kendiliğinden, yoksa "Takvimi göster" düğmesiyle yüklenir. Ayrıca yeni sekme bağlantısı vardır |
+| Çıkış teklifi `#cikis` | `bildirim.js` | Masaüstünde imleç pencerenin üstünden çıkınca (ilk 4 saniye hariç), mobilde 20 saniyeden sonra parmakla hızlı yukarı kaydırınca. Oturumda bir kez. Form doldurulurken, talep gönderildikten sonra ve randevu bölümü ekrandayken çıkmaz |
+| Aktivite bildirimi `#aktivite` | `bildirim.js`, `aktivite.json` | Sol altta; 7. saniyede belirir, 7 saniye kalır, 20 saniye ara verir. Çarpı oturum boyunca kapatır |
+| Çerez onayı `.cerez` | `cerez.js`, her sayfa | İki eşit düğme. Seçim 180 gün saklanır, alt bilgideki "Çerez tercihleri" ile değişir |
 | Teşhis | `data-cevap`, `data-sec` | Seçilen cümle hesaplayıcıda hizmeti işaretler |
 | Hizmet kartı `.hizmet` | `site.js` | Tıklanınca satırı kaplar ve içeriği açar; aynı anda tek kart açık kalır |
 | Referanslar `#isler` | `referanslar.js` | Hizmet ve sektör süzgeci, boş sonuç iletisi, veri yoksa bölüm ve menü bağlantısı gizlenir |
@@ -114,6 +117,22 @@ Dosyadaki dokuz kayıt **uydurma örnektir**. `"ornek": true` olan kayıtlar `et
 ### Diğerleri
 
 Metinler `index.html` içindedir. Fiyatlar `assets/js/fiyatlar.js` ve `assets/data/pricing.json` dosyalarında birlikte değişir; "başlar" fiyatları `index.html` hizmet satırlarındadır. Belirli bir havayı görmek için adrese `?hava=firtina-gece` ekleyin.
+
+### Aktivite bildirimleri: `assets/data/aktivite.json`
+
+Dosyadaki dört kayıt **uydurma örnektir** ve `etucho.com` üzerinde gösterilmez; gerçek kayıt yoksa kutu hiç çıkmaz. Gerçekleşen bir iş için `{ "ornek": false, "metin": "…", "tarih": "Ocak 2027" }` ekleyin. Olmamış bir olayı olmuş gibi yazmayın: yanıltıcı reklam sayılabilir. Metin en çok 90 karakter olsun, firma adı için yazılı onay alın. Süreler aynı dosyadaki `saniye` alanındadır.
+
+### Analitik ya da reklam etiketi eklemek
+
+Şu anda sitede böyle bir etiket yok. Eklerken yalnızca "Tümünü Kabul Et" seçilince çalışması için normal `<script src>` yerine şunu yazın ve `kvkk/index.html` içindeki çerez listesine ekleyin:
+
+```html
+<script type="text/plain" data-cerez data-src="https://…"></script>
+```
+
+### Google için işletme bilgisi (JSON-LD)
+
+`index.html` başındaki şema ad, konum, telefon, çalışma saatleri ve yedi hizmeti içerir. Telefon, saat ya da hizmet adı değişirse ikisini birlikte değiştirin; `npm run build` farkı yakalar. Yayından sonra [Zengin Sonuçlar Testi](https://search.google.com/test/rich-results) ile bakın.
 
 ### Paylaşım etiketleri (`scripts/meta.ts`)
 
@@ -175,7 +194,7 @@ Ziyaretçi aynı içeriği yeniden gönderirse tarayıcı da aynı `Idempotency-
 
 **A. Kayıt açmadan (bilgisayarınızda):**
 ```
-npm run build     # paylaşım etiketlerini yazar, 17 testi çalıştırır
+npm run build     # paylaşım etiketlerini yazar, 21 testi çalıştırır
 npm test          # yalnızca testler, yerel sahte Chobi Flow ile
 npm run dev       # http://localhost:8130, formlar sahte Chobi Flow'a gider
 ```
@@ -217,5 +236,7 @@ Kesintide kaybolan talep olmaması için ziyaretçi her başarısız gönderimde
 
 - "Biz kimiz" bölümündeki taahhütler: tek sayfalık aylık rapor, her ay tek ana öncelik, kimlerle çalışmadığınız.
 - KVKK metni bir hukukçuya okutulmadı. Cloudflare üzerinden yurt dışına aktarım ihtimali metne eklendi.
+- Çalışma saatleri (hafta içi 09.00 ile 19.00) hem sayfada hem JSON-LD şemasında; doğrulayın.
+- Çıkış teklifi 15 dakika, randevu kartı 30 dakika diyor.
 - Gerçek bir telefonda hız ölçülmedi.
 - Köprü gerçek Chobi Flow'a karşı çalıştırılmadı; bölüm 4'teki B adımı sizde.

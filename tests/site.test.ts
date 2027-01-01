@@ -46,3 +46,22 @@ test("JavaScript dosyaları ayrıştırılır, yerel dosya bağlantıları ve sa
     }
   }
 });
+
+test("her sayfada çerez onayı ve tercihi değiştirme düğmesi var, izinsiz dış betik yok", () => {
+  for (const s of SAYFALAR) {
+    const h = oku(s.dosya); assert.match(h, /src="[^"]*assets\/js\/cerez\.js" defer/); assert.match(h, /data-cerez-ac/);
+    for (const [e] of h.matchAll(/<(?:script|iframe)[^>]*\ssrc="https?:[^>]*>/g)) assert.fail(`${s.dosya}: izinden önce yüklenir: ${e}`);
+  }
+});
+
+test("JSON-LD geçerli ve sayfadaki bilgilerle aynı", () => {
+  const h = oku("index.html"), o = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1])["@graph"][0];
+  assert.deepEqual(o["@type"], ["ProfessionalService", "LocalBusiness"]); assert.equal(o.name, "Etucho"); assert.equal(o.telephone, "+905318313784");
+  assert.equal(o.address.addressLocality, "İzmir"); assert.equal(o.address.addressCountry, "TR");
+  const s = o.openingHoursSpecification[0]; assert.ok(h.includes(`Hafta içi ${s.opens.replace(":", ".")} ile ${s.closes.replace(":", ".")} arası`)); assert.equal(s.dayOfWeek.length, 5);
+  const hizmet = o.hasOfferCatalog.itemListElement.map((x: { itemOffered: { name: string } }) => x.itemOffered.name); assert.equal(hizmet.length, 7); for (const x of hizmet) assert.ok(h.includes(`<span class="h-ad">${x}</span>`), x);
+});
+
+test("aktivite kayıtları: metin dolu, örnekler işaretli", () => {
+  for (const k of JSON.parse(oku("assets/data/aktivite.json")).kayitlar) { assert.ok(k.metin.length > 10 && k.metin.length <= 90, k.metin); assert.equal(typeof k.ornek, "boolean"); }
+});

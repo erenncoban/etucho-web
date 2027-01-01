@@ -91,17 +91,20 @@
 
   if (!CONFIG.leadEndpoint) $$("[data-gonder]").forEach(g => (g.textContent = "WhatsApp’ta aç"));
 
-  /* UTM / tıklama kimliği yakalama (oturum boyunca saklanır) */
+  /* UTM / tıklama kimliği yakalama */
   const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
   const qs = new URLSearchParams(location.search);
   const track = {};
   ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "ttclid"].forEach(k => { if (qs.get(k)) track[k] = qs.get(k).slice(0, 200); });
-  try {
-    if (store) {
-      if (Object.keys(track).length) store.setItem("etc_track", JSON.stringify(track));
-    }
-  } catch (e) {}
-  const getTrack = () => { try { return JSON.parse((store && store.getItem("etc_track")) || "{}"); } catch (e) { return {}; } };
+  /* Kampanya bilgisi yalnızca çerez izni varsa oturumda saklanır; izin yoksa bu sayfadan öteye taşınmaz. */
+  const izin = () => !!(window.EtuchoCerez && EtuchoCerez.izin);
+  const izYaz = () => { try { if (!store) return; if (!izin()) store.removeItem("etc_track"); else if (Object.keys(track).length) store.setItem("etc_track", JSON.stringify(track)); } catch (e) {} };
+  const getTrack = () => { try { return { ...JSON.parse((store && store.getItem("etc_track")) || "{}"), ...track }; } catch (e) { return track; } };
+  izYaz(); document.addEventListener("cerez", izYaz);
+
+  /* randevu takvimi: Google çerez yerleştirdiği için izinle ya da düğmeyle yüklenir */
+  const tk = $(".ran-t iframe"), tkOn = $("#ran-o"), takvim = () => { if (tk.src) return; tkOn.hidden = true; tk.hidden = false; tk.src = tk.dataset.src; };
+  $("#takvim-ac").addEventListener("click", () => { takvim(); tk.focus(); }); if (izin()) takvim(); document.addEventListener("cerez", e => { if (e.detail.izin) takvim(); });
 
   /* yardımcılar */
   const refId = () => {

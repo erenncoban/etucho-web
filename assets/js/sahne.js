@@ -40,7 +40,7 @@
     kar:     { zen: ["#7E95AC", "#222F3C"], ufk: ["#8FA8C1", "#5D7286"], ac: ["#8AA8C7", "#677B8F"], ko: ["#708498", "#2A3845"], dnz: ["#66798C", "#24313E"], ort: .92, pus: .6 }
   };
   const ALAN = ["zen", "ufk", "ac", "ko", "dnz"];
-  const hedefUret = d => { const p = P[d.tur], o = { ort: p.ort, pus: p.pus, gun: d.gunduz, yagis: ["yagmur", "firtina"].includes(d.tur) ? d.guc : 0, kar: d.tur === "kar" ? d.guc : 0 }; ALAN.forEach(a => { const g = H(p[a][0]), n = H(p[a][1]); o[a] = g.map((v, i) => kar_(n[i], v, d.gunduz)); }); return o; };
+  const hedefUret = d => { const p = P[d.tur], o = { ort: p.ort, pus: p.pus, gun: d.gunduz, yagis: ["yagmur", "firtina"].includes(d.tur) ? d.guc : 0, kar: d.tur === "kar" ? d.guc : 0 }; ALAN.forEach(a => { const g = H(p[a][0]), n = H(p[a][1]); o[a] = g.map((v, i) => kar_(n[i], kar_(v, 1, .24), d.gunduz)); }); return o; };
   let hava = null, hedef = null, su = null;
 
   /* ---------- gökyüzü + körfez gölgelendiricisi */
@@ -104,7 +104,7 @@
     const ac = { [gc]: g < 1 ? 1 : 0, [gd]: g };
     Object.keys(ac).forEach(k => { if (ac[k] > 0) katman(k); });
     Object.keys(img).forEach(k => { if (k !== "simsek") img[k].style.opacity = ac[k] || 0; });
-    if (img[gd]) { img[gd].style.zIndex = 2; img[gd].style.filter = tur === "firtina" ? "brightness(.5) saturate(.6)" : tur === "yagmur" ? "brightness(.62) saturate(.65)" : tur === "sis" ? "contrast(.72) brightness(.86)" : tur === "kar" || tur === "bulutlu" ? "brightness(.8)" : "brightness(.9)"; }
+    if (img[gd]) { img[gd].style.zIndex = 2; img[gd].style.filter = tur === "firtina" ? "brightness(.66) saturate(.7)" : tur === "yagmur" ? "brightness(.8) saturate(.75)" : tur === "sis" ? "contrast(.72) brightness(.86)" : tur === "kar" || tur === "bulutlu" ? "brightness(.95)" : "none"; }
     if (img[gc]) img[gc].style.zIndex = 1;
     if (tur === "firtina") katman("simsek").style.zIndex = 3; else if (img.simsek) img.simsek.style.opacity = 0;
   }
@@ -162,6 +162,9 @@
   }
 
   /* ---------- yağış */
+  /* Beyaz zeminde koyu, sahnenin üstünde açık renk: yağış iki yerde de görünür. Dar ekranda sahne altta olduğu için geçiş dikeydir. */
+  const gecisli = (koyu, acik, ak, aa) => { const dar = VW <= 900, g = dar ? yx.createLinearGradient(0, VH * .5, 0, VH * .72) : yx.createLinearGradient(VW * .4, 0, VW * .62, 0); g.addColorStop(0, `rgba(${koyu},${ak})`); g.addColorStop(1, `rgba(${acik},${aa})`); return g; };
+  const acikSu = () => su.gun > .5 ? "84,110,138" : "206,224,242", KOYU = "96,122,150";
   const DAM = [], SIC = [], HAL = [], KAR = [];
   const yerAl = (x, a, b) => x > C.x ? Math.min(VH, Y(kar_(a, b, Math.random()))) : VH + 30;
   const yeniDamla = o => { const z = Math.random(); o.z = z; o.x = rast(-.25, 1.1) * VW; o.y = rast(-VH * .3, 0); o.h = kar_(700, 1250, z); o.L = kar_(12, 34, z); o.gec = z < .45 || Math.random() < .3; o.yer = yerAl(o.x, .15, .01); return o; };
@@ -181,14 +184,14 @@
         if (d.y > d.yer) { if (d.yer < VH && HAL.length < 60) HAL.push({ x: d.x, y: d.yer, o: 0, b: kar_(5, 15, (d.yer - Y(.15)) / (S.h * .15)) }); yeniDamla(d); continue; }
         kat[d.z < .4 ? 0 : d.z < .8 ? 1 : 2].push(d);
       }
-      kat.forEach((k, i) => { yx.beginPath(); for (const d of k) { yx.moveTo(d.x, d.y); yx.lineTo(d.x - d.L * eg, d.y - d.L); } yx.strokeStyle = `rgba(206,224,242,${[.13, .2, .3][i]})`; yx.lineWidth = [.8, 1, 1.2][i]; yx.stroke(); });
+      kat.forEach((k, i) => { yx.beginPath(); for (const d of k) { yx.moveTo(d.x, d.y); yx.lineTo(d.x - d.L * eg, d.y - d.L); } yx.strokeStyle = gecisli(KOYU, acikSu(), [.2, .3, .42][i], [.16, .24, .34][i]); yx.lineWidth = [.8, 1, 1.2][i]; yx.stroke(); });
     }
-    yx.fillStyle = "rgba(214,230,246,.6)";
+    yx.fillStyle = gecisli(KOYU, acikSu(), .6, .6);
     for (let i = SIC.length; i--;) { const p = SIC[i]; p.o -= dt; if (p.o < 0) { SIC.splice(i, 1); continue; } p.vy += 620 * dt; p.x += p.vx * dt; p.y += p.vy * dt; yx.fillRect(p.x, p.y, p.r, p.r); }
     yx.lineWidth = 1;
     for (let i = HAL.length; i--;) { const p = HAL[i]; p.o += dt * 2.6; if (p.o > 1) { HAL.splice(i, 1); continue; } yx.strokeStyle = `rgba(206,224,242,${.42 * (1 - p.o)})`; yx.beginPath(); const b = Math.max(3, p.b); yx.ellipse(p.x, p.y, b * p.o + 1, (b * p.o + 1) * .27, 0, 0, 6.3); yx.stroke(); }
     if (nK) {
-      yx.fillStyle = su.gun > .5 ? "rgba(255,255,255,.95)" : "rgba(232,240,248,.9)"; yx.beginPath();
+      yx.fillStyle = gecisli("158,180,203", su.gun > .5 ? "255,255,255" : "232,240,248", .8, .95); yx.beginPath();
       for (const d of KAR) {
         const y0 = d.y; d.y += d.h * dt; d.x += (Math.sin(t * .9 + d.f) * 14 + yel * 70 * (.4 + d.z)) * dt;
         const c = !d.gec && dt ? carpma(d.x, y0, d.y, true) : null;
@@ -201,7 +204,7 @@
     birikinti();
   }
   function birikinti() {
-    yx.fillStyle = su.gun > .5 ? "#fff" : "#E3ECF5";
+    yx.fillStyle = "#C3D3E2";
     const serit = (n, px, yAt, k) => { let a = -1; for (let i = 0; i <= n; i++) { const y = i < n ? yAt(i) : -1, kop = y < 0 || (a >= 0 && Math.abs(y - yAt(i - 1)) > 3.2); if (a >= 0 && kop) { ciz(a, i - 1, px, yAt, k); a = -1; } if (a < 0 && y >= 0) a = i; } };
     const ciz = (a, b, px, yAt, k) => { if (b - a < 2) return; let var_ = 0; yx.beginPath(); yx.moveTo(px(a), yAt(a) + 1.5); for (let i = a; i <= b; i++) { const u = Math.min(i - a, b - i) * (px(1) - px(0)), f = Math.sqrt(kis(u / 7)), v = k[i] * f * kis((b - a) * (px(1) - px(0)) / 22, .25); var_ = Math.max(var_, v); yx.lineTo(px(i), yAt(i) - v); } for (let i = b; i >= a; i--) yx.lineTo(px(i), yAt(i) + 1.5); if (var_ > .3) yx.fill(); };
     for (const o of yazilar) { serit(o.w, i => o.x + i, i => o.ust[i] < 0 ? -1 : Math.max(0, o.y + o.ust[i]), o.kar); }

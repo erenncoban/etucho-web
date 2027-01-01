@@ -9,7 +9,7 @@ export const KOK = join(import.meta.dirname, ".."), SITE = "https://etucho.com";
 export interface Sayfa { dosya: string; yol: string; baslik: string; aciklama: string; ogBaslik: string; ogAciklama: string; gorsel: string; gorselAlt: string; gizli?: boolean }
 const ANA = {
   ogBaslik: "Etucho | Büyümenizi havaya bırakmayın", ogAciklama: "Büyüme stratejisi, dijital reklam, web sitesi ve yazılım. Tahmini bütçenizi üç adımda hesaplayın.",
-  gorsel: "assets/img/og-site.jpg", gorselAlt: "Yağmurlu bir akşamda İzmir Saat Kulesi ve “Büyümenizi havaya bırakmayın.” başlığı",
+  gorsel: "assets/img/og-site.jpg", gorselAlt: "Açık bir günde İzmir Saat Kulesi ve “Büyümenizi havaya bırakmayın.” başlığı",
 };
 export const SAYFALAR: Sayfa[] = [
   { dosya: "index.html", yol: "/", baslik: "Etucho | Büyüme stratejisi, dijital reklam ve yazılım ajansı", aciklama: "Etucho büyüme stratejinizi kurar, reklamlarınızı yönetir, satışınızı hızlandıran siteyi ve yazılımı geliştirir. Tahmini bütçenizi üç adımda hesaplayın.", ...ANA },
