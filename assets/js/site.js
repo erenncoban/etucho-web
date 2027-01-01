@@ -1,7 +1,8 @@
 /* Etucho: menü, hava paneli, teşhis, kaçak hesabı ve talep formu.
-   Talepler leadEndpoint adresine JSON olarak gider (etucho.lead.v1). Adres boşken talep, hazır bir WhatsApp mesajı olarak açılır. */
+   Talepler leadEndpoint adresindeki sunucu köprüsüne gider (api/leads.ts). Chobi Flow'a tarayıcıdan istek atılmaz, anahtar burada yoktur.
+   Adres boşken talep, hazır bir WhatsApp mesajı olarak açılır. */
 {
-  const CONFIG = { leadEndpoint: document.documentElement.dataset.leadEndpoint || "", whatsapp: "905462299422", schema: "etucho.lead.v1", consentVersion: "2027-01" };
+  const CONFIG = { leadEndpoint: document.documentElement.dataset.leadEndpoint || "", whatsapp: "905462299422" };
   const kok = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const sakin = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
   const ust = $("#ust");
@@ -16,16 +17,16 @@
   hd.addEventListener("click", () => { menuAc(false); panelAc(hp.hidden); });
   document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!hp.hidden) { panelAc(false); hd.focus(); } if (ust.classList.contains("menu-acik")) { menuAc(false); md.focus(); } });
   document.addEventListener("pointerdown", e => { if (!hp.hidden && !hp.contains(e.target) && !hd.contains(e.target)) panelAc(false); });
-  const NOT = { acik: "İzmir’de hava açık. Sayfa da açık.", parcali: "İzmir parçalı bulutlu. Sayfa da öyle.", bulutlu: "İzmir bulutlu. Yağmur başlarsa burada da başlar.", sis: "İzmir sisli. Körfez zor seçiliyor.", yagmur: "İzmir’de yağmur var. Bu başlık da ıslanıyor.", firtina: "İzmir’de gök gürültülü yağış var. Şimşekler buraya da düşüyor.", kar: "İzmir’e kar yağıyor. Başlığın üstü de tutuyor." };
+  const NOT = { acik: "İzmir’de hava açık.", parcali: "İzmir parçalı bulutlu.", bulutlu: "İzmir bulutlu. Yağmur başlarsa burada da başlar.", sis: "İzmir sisli. Körfez zor seçiliyor.", yagmur: "İzmir’de yağmur var, bu başlık da ıslanıyor.", firtina: "İzmir’de gök gürültülü yağış var.", kar: "İzmir’e kar yağıyor, başlığın üstü de tutuyor." };
   function havaYaz(d) {
-    const canli = d.kaynak === "canli", sec = d.kaynak === "secim", koyu = d.gunduz < .5 || ["yagmur", "firtina"].includes(d.tur), derece = canli ? `${Math.round(d.derece)}°` : "";
-    kok.dataset.hava = d.tur; kok.dataset.zaman = d.gunduz < .5 ? "gece" : "gunduz"; kok.dataset.gok = koyu ? "koyu" : "acik";
+    const canli = d.kaynak === "canli", sec = d.kaynak === "secim", derece = canli ? `${Math.round(d.derece)}°` : "";
+    kok.dataset.hava = d.tur; kok.dataset.zaman = d.gunduz < .5 ? "gece" : "gunduz";
     $("#hava-simge").setAttribute("href", "#h-" + d.tur);
     $("#hava-kisa").textContent = canli ? `İzmir ${derece}` : sec ? d.baslik : "İzmir";
     hd.setAttribute("aria-label", canli ? `İzmir şimdi ${derece}, ${d.ad}. Hava ayarları` : sec ? `${d.baslik} görünümü seçili. Hava ayarları` : "Hava ayarları");
     $("#hava-uzun").textContent = canli ? `İzmir şimdi ${derece}, ${d.ad}` : sec ? `${d.baslik} görünümündesiniz` : d.kaynak === "yok" ? "İzmir’in hava durumu alınamadı" : "İzmir’in hava durumu yükleniyor";
     $("#hava-alt").textContent = canli ? `Rüzgâr saatte ${Math.round(d.ruzgar)} km. Sayfanın gökyüzü bu veriye göre değişir.` : sec ? "Bu, seçtiğiniz bir örnek. İzmir’in şu anki havası değil." : d.kaynak === "yok" ? "Veri gelene kadar bulutlu gökyüzü gösteriliyor. Yarım saatte bir yeniden denenir." : "";
-    $("#hava-not").textContent = canli ? NOT[d.tur] : sec ? `${d.baslik} görünümü seçili. Normalde sayfa İzmir’in havasını izler.` : "";
+    $("#hava-not").textContent = canli ? NOT[d.tur] : sec ? `${d.baslik} görünümü seçili. Pencere normalde İzmir’in şu anki havasını gösterir.` : "";
     $("#canli").hidden = !(sec && window.EtuchoHava.canliVar);
     $$("input[name=hv]").forEach(i => (i.checked = i.value === d.tur));
     const z = window.EtuchoHava.secili; $$("input[name=zm]").forEach(i => (i.checked = i.value === (z ? z.zaman : "simdi")));
@@ -38,13 +39,12 @@
   hrk.addEventListener("click", () => { EtuchoSahne.hareketAyar(!EtuchoSahne.hareket); dugmeler(); });
   document.addEventListener("sahne-ayar", dugmeler); dugmeler();
 
-  /* başlık zemini ve mobil eylem çubuğu */
-  const dolu = $(".dolu"), hes = $("#hesapla"), son = $("#iletisim"), mc = $("#mobil-cta");
+  /* mobil eylem çubuğu: açılış bittikten sonra görünür, formların üstünü örtmez */
+  const acilis = $("#acilis"), hes = $("#hesapla"), son = $("#iletisim"), mc = $("#mobil-cta");
   let bekle = 0;
   function kaydir() {
-    bekle = 0; const d = dolu.getBoundingClientRect(), h = hes.getBoundingClientRect(), s = son.getBoundingClientRect(), v = innerHeight;
-    ust.classList.toggle("kati", d.top < 64 && d.bottom > 64);
-    mc.classList.toggle("acik", d.top < v * .4 && !(h.top < v * .8 && h.bottom > v * .3) && s.top > v * .8);
+    bekle = 0; const a = acilis.getBoundingClientRect(), h = hes.getBoundingClientRect(), s = son.getBoundingClientRect(), v = innerHeight;
+    mc.classList.toggle("acik", a.bottom < v * .5 && !(h.top < v * .8 && h.bottom > v * .3) && s.top > v * .8);
   }
   addEventListener("scroll", () => { if (!bekle) bekle = requestAnimationFrame(kaydir); }, { passive: true }); addEventListener("resize", kaydir); kaydir();
 
@@ -60,20 +60,17 @@
     hes.scrollIntoView({ behavior: sakin() ? "auto" : "smooth", block: "start" });
   });
 
-  /* kaçak hesabı */
-  const K = [1, 2, 3, 4].map(n => $("#k" + n)), damla = $$("#damlalar .damla"), bin = n => Math.round(n).toLocaleString("tr-TR");
-  const sira = damla.map((_, i) => i).sort((a, b) => ((a * 37 + 11) % 101) - ((b * 37 + 11) % 101));
+  /* hesap cümlesi */
+  const K = [1, 2, 3, 4].map(n => $("#k" + n)), bin = n => Math.round(n).toLocaleString("tr-TR");
   function kacak() {
-    const [z, t, s, o] = K.map(k => +k.value), yaz = (i, m) => (K[i].previousElementSibling.querySelector("output").textContent = m);
-    yaz(0, bin(z)); yaz(1, `${t} kişi`); yaz(2, `${s} kişi`); yaz(3, `${bin(o)} TL`);
-    K.forEach(k => k.style.setProperty("--d", (k.value - k.min) / (k.max - k.min) * 100 + "%"));
-    $("#k-kayip").textContent = 100 - t; sira.forEach((d, i) => damla[d].classList.toggle("tut", i < t));
-    const c = x => z * x / 100 * s / 100 * o, ad = z * t / 100;
-    $("#k-bugun").textContent = `${bin(ad)} talep, ${bin(c(t))} TL satış`; $("#k-artis").textContent = `+${bin(c(t + 1) - c(t))} TL`;
+    K.forEach(k => k.style.setProperty("--n", Math.max(2, k.value.length)));
+    const [z, t, s, o] = K.map(k => Math.min(+k.max, Math.max(+k.min, +k.value || 0))), c = x => z * x / 100 * s / 100 * o;
+    $("#k-bugun").textContent = `ayda ${bin(z * t / 100)} talep, ${bin(c(t))} TL satış`; $("#k-artis").textContent = `+${bin(c(t + 1) - c(t))} TL`;
   }
-  K.forEach(k => k.addEventListener("input", kacak)); kacak();
+  K.forEach(k => { k.addEventListener("input", kacak); k.addEventListener("change", () => { k.value = Math.round(Math.min(+k.max, Math.max(+k.min, +k.value || 0))); kacak(); }); }); kacak();
+  $$("[data-k]").forEach(b => b.addEventListener("click", () => { const k = $("#" + b.dataset.k), a = +k.step; k.value = Math.min(+k.max, Math.max(+k.min, (Math.round(+k.value / a) + +b.dataset.y) * a)); kacak(); }));
 
-  const gb = $("[data-gonder]"); if (gb && !CONFIG.leadEndpoint) gb.textContent = "WhatsApp’ta aç";
+  if (!CONFIG.leadEndpoint) $$("[data-gonder]").forEach(g => (g.textContent = "WhatsApp’ta aç"));
 
   /* UTM / tıklama kimliği yakalama (oturum boyunca saklanır) */
   const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
@@ -83,7 +80,6 @@
   try {
     if (store) {
       if (Object.keys(track).length) store.setItem("etc_track", JSON.stringify(track));
-      if (!store.getItem("etc_landing")) store.setItem("etc_landing", location.href.split("#")[0]);
     }
   } catch (e) {}
   const getTrack = () => { try { return JSON.parse((store && store.getItem("etc_track")) || "{}"); } catch (e) { return {}; } };
@@ -123,50 +119,30 @@
     return !first;
   }
 
+  /* api/leads.ts içindeki FormGirdisi ile aynı alanlar. Chobi Flow gövdesini sunucu kurar. */
   function buildPayload(form) {
     const f = form.elements, val = n => (f[n] && f[n].value ? f[n].value.trim() : "");
-    const services = [...form.querySelectorAll("input[name=ilgi]:checked")].map(i => i.value);
-    const calc = form.dataset.lead === "fiyat-hesaplama" && window.EtuchoCalc ? window.EtuchoCalc.snapshot() : null;
+    const calc = form.dataset.lead === "fiyat-hesaplama" && window.EtuchoCalc ? window.EtuchoCalc.snapshot() : null, cift = t => (calc && t.max ? [t.min, t.max] : null);
     return {
-      schema: CONFIG.schema,
-      id: refId(),
-      created_at: new Date().toISOString(),
-      source: {
-        form: form.dataset.lead || "iletisim",
-        page: location.href.split("#")[0],
-        landing_page: (store && store.getItem("etc_landing")) || "",
-        referrer: document.referrer || "",
-        tracking: getTrack()
-      },
-      contact: {
-        full_name: val("full_name"),
-        company: val("company"),
-        email: val("email").toLowerCase(),
-        phone: normPhone(val("phone")),
-        website: val("website"),
-        preferred_channel: val("channel") || "telefon"
-      },
-      request: {
-        services: calc ? calc.services : services.map(id => ({ id })),
-        totals: calc ? calc.totals : null,
-        start: val("start") || "belirsiz",
-        message: val("message").slice(0, 2000)
-      },
-      consent: { kvkk: !!(f.kvkk && f.kvkk.checked), marketing: !!(f.marketing && f.marketing.checked), text_version: CONFIG.consentVersion },
-      meta: { locale: "tr-TR", pricing_version: calc ? calc.pricing_version : null, user_agent: navigator.userAgent.slice(0, 300) }
+      ref: refId(), form: form.dataset.lead,
+      full_name: val("full_name"), company: val("company"), email: val("email").toLowerCase(), phone: normPhone(val("phone")),
+      services: calc ? calc.services.map(s => ({ id: s.id, detay: Object.values(s.selections).map(x => x.label).filter(x => x && x !== "Hayır" && x !== "Seçilmedi").join(", ") })) : [],
+      tek_sefer: calc && cift(calc.totals.one_time), aylik: calc && cift(calc.totals.monthly),
+      start: val("start"), channel: val("channel"), message: val("message").slice(0, 2000),
+      tracking: getTrack(), page: location.origin + location.pathname, kvkk: !!(f.kvkk && f.kvkk.checked), website_url: val("website_url")
     };
   }
+  const HIZMET = Object.fromEntries(((window.ETUCHO_PRICING || {}).services || []).map(s => [s.id, s.name]));
 
   const tl = (a, b) => a === b ? `${a.toLocaleString("tr-TR")} TL` : `${a.toLocaleString("tr-TR")} – ${b.toLocaleString("tr-TR")} TL`;
   function waText(p) {
-    const lines = [`Merhaba Etucho, talep no: ${p.id}`, `Ad: ${p.contact.full_name}`];
-    if (p.contact.company) lines.push(`Firma: ${p.contact.company}`);
-    if (p.request.services.length) lines.push("Hizmetler: " + p.request.services.map(s => s.name || s.id).join(", "));
-    const t = p.request.totals;
-    if (t && t.monthly.max) lines.push("Aylık tahmin: " + tl(t.monthly.min, t.monthly.max));
-    if (t && t.one_time.max) lines.push("Tek seferlik tahmin: " + tl(t.one_time.min, t.one_time.max));
-    lines.push(`Telefon: ${p.contact.phone}`, `E-posta: ${p.contact.email}`, `İletişim tercihi: ${p.contact.preferred_channel}`);
-    if (p.request.message) lines.push("Not: " + p.request.message);
+    const lines = [`Merhaba Etucho, talep no: ${p.ref}`, `Ad: ${p.full_name}`];
+    if (p.company) lines.push(`Firma: ${p.company}`);
+    if (p.services.length) lines.push("Hizmetler: " + p.services.map(s => HIZMET[s.id] || s.id).join(", "));
+    if (p.aylik) lines.push("Aylık tahmin: " + tl(...p.aylik));
+    if (p.tek_sefer) lines.push("Tek seferlik tahmin: " + tl(...p.tek_sefer));
+    lines.push(`Telefon: ${p.phone}`, `E-posta: ${p.email}`); if (p.channel) lines.push(`İletişim tercihi: ${p.channel}`);
+    if (p.message) lines.push("Not: " + p.message);
     return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n").slice(0, 1800))}`;
   }
 
@@ -174,31 +150,40 @@
     const box = document.createElement("div");
     box.className = "tamam"; box.setAttribute("role", "status"); box.tabIndex = -1;
     box.innerHTML = wa
-      ? `<h3>Son adım: mesajı WhatsApp’ta gönderin</h3><p>Talebiniz (${esc(p.id)}) hazır bir mesaj olarak açıldı. Siz gönderene kadar bize ulaşmaz.</p><p><a class="btn btn-ana" href="${esc(waText(p))}" target="_blank" rel="noopener">WhatsApp’ı aç</a></p><p>WhatsApp kullanmıyorsanız <a href="tel:+905318313784">0531 831 37 84</a> numarasını arayın.</p>`
-      : `<h3>Talebiniz bize ulaştı</h3><p>Talep numaranız <b>${esc(p.id)}</b>. Mesai saatlerinde 24 saat içinde, seçtiğiniz kanaldan dönüyoruz.</p><p>Beklemek istemezseniz <a href="tel:+905318313784">0531 831 37 84</a> numarasını arayın.</p>`;
+      ? `<h3>Son adım: mesajı WhatsApp’ta gönderin</h3><p>Talebiniz (${esc(p.ref)}) hazır bir mesaj olarak açıldı. Siz gönderene kadar bize ulaşmaz.</p><p><a class="btn btn-ana" href="${esc(waText(p))}" target="_blank" rel="noopener">WhatsApp’ı aç</a></p><p>WhatsApp kullanmıyorsanız <a href="tel:+905318313784">0531 831 37 84</a> numarasını arayın.</p>`
+      : `<h3>Talebiniz bize ulaştı</h3><p>Talep numaranız <b>${esc(p.ref)}</b>. Mesai saatlerinde 24 saat içinde, seçtiğiniz kanaldan dönüyoruz.</p><p>Beklemek istemezseniz <a href="tel:+905318313784">0531 831 37 84</a> numarasını arayın.</p>`;
     form.hidden = true; form.after(box); box.focus();
-    window.dataLayer && window.dataLayer.push({ event: wa ? "lead_whatsapp_open" : "generate_lead", lead_source: p.source.form, lead_id: p.id });
+    window.dataLayer && window.dataLayer.push({ event: wa ? "lead_whatsapp_open" : "generate_lead", lead_source: p.form, lead_id: p.ref });
   }
 
-  document.querySelectorAll("form[data-lead]").forEach(form => {
+  /* Aynı içerik yeniden gönderilirse aynı talep no ve aynı Idempotency-Key kullanılır; böylece çift kayıt açılmaz. */
+  const yeniAnahtar = () => "etucho-web-" + (crypto.randomUUID ? crypto.randomUUID() : [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join(""));
+  const ALAN_MESAJ = { full_name: "Adınızı ve soyadınızı", email: "E-posta adresinizi", phone: "Telefon numaranızı", kvkk: "Aydınlatma metni onayını" };
+
+  $$("form[data-lead]").forEach(form => {
+    let onceki = null;
     form.addEventListener("submit", async e => {
-      e.preventDefault();
-      if (form.elements.website_url && form.elements.website_url.value) return; // bot tuzağı
-      if (!validate(form)) return;
-      const p = buildPayload(form);
-      if (!CONFIG.leadEndpoint) { window.open(waText(p), "_blank", "noopener"); done(form, p, true); return; }
-      const b = form.querySelector("[type=submit]"); b.disabled = true; const t = b.textContent; b.textContent = "Gönderiliyor…";
+      e.preventDefault(); if (!validate(form)) return;
+      const p = buildPayload(form), iz = JSON.stringify({ ...p, ref: "" });
+      if (onceki && onceki.iz === iz) p.ref = onceki.p.ref; else onceki = { iz, p, key: yeniAnahtar() };
+      if (!CONFIG.leadEndpoint) { if (p.website_url) return; window.open(waText(p), "_blank", "noopener"); done(form, p, true); return; }
+      const b = form.querySelector("[type=submit]"), t = b.textContent, kutu = form.querySelector(".form-err"); b.disabled = true; b.textContent = "Gönderiliyor…"; kutu.textContent = "";
+      const uzun = setTimeout(() => (b.textContent = "Hâlâ deniyoruz…"), 6000);
+      let yanit = null, j = null;
       try {
-        const r = await fetch(CONFIG.leadEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) });
-        if (!r.ok) throw new Error(r.status);
-        done(form, p, false);
-      } catch (err) {
-        b.disabled = false; b.textContent = t;
-        const box = form.querySelector(".form-err");
-        if (box) box.innerHTML = `Bağlantı sorunu oluştu. Lütfen tekrar deneyin veya <a href="${esc(waText(p))}" target="_blank" rel="noopener">WhatsApp’tan</a> yazın.`;
+        yanit = await fetch(CONFIG.leadEndpoint, { method: "POST", credentials: "omit", headers: { "Content-Type": "application/json", "Idempotency-Key": onceki.key }, body: JSON.stringify(p), signal: AbortSignal.timeout(100e3) });
+        j = await yanit.json();
+      } catch (err) { j = null; }
+      clearTimeout(uzun); b.textContent = t; b.disabled = false;
+      if (yanit && yanit.status === 201 && j && j.data && typeof j.data.id === "string" && j.data.id) {
+        try { store && store.setItem("etc_talep", JSON.stringify({ ref: p.ref, id: j.data.id })); } catch (err) {}
+        onceki = null; return done(form, p, false);
       }
+      const wa = `<a href="${esc(waText(p))}" target="_blank" rel="noopener">WhatsApp’tan gönderin</a>`, alanlar = j && j.error && j.error.fields;
+      if (yanit && yanit.status === 422 && alanlar) kutu.textContent = `${alanlar.map(a => ALAN_MESAJ[a] || "Hizmet seçimini").join(", ")} kontrol edip yeniden gönderin.`;
+      else if (yanit && (yanit.status === 429 || (yanit.status === 503 && yanit.headers.get("Retry-After")))) { const sn = Math.min(600, +yanit.headers.get("Retry-After") || 60); kutu.innerHTML = `Şu an yoğunluk var, talebiniz henüz ulaşmadı. ${sn > 90 ? Math.ceil(sn / 60) + " dakika" : sn + " saniye"} sonra yeniden gönderin ya da ${wa}.`; b.disabled = true; setTimeout(() => (b.disabled = false), sn * 1000); }
+      else kutu.innerHTML = `Talebiniz bize ulaşmadı. Yazdıklarınız duruyor; yeniden gönderin ya da ${wa}.`;
     });
     form.addEventListener("input", e => { if (e.target.getAttribute("aria-invalid")) { e.target.removeAttribute("aria-invalid"); const box = form.querySelector(`[data-err="${e.target.name}"]`); if (box) box.textContent = ""; } });
   });
-
 }

@@ -1,6 +1,6 @@
 # etucho.com
 
-Etucho'nun tek sayfalık sitesi. Gökyüzü İzmir'in havasını izler: yağmur, fırtına, kar, sis, bulut, açık hava; gece ve gündüz. Derleme adımı yok, dosyalar olduğu gibi yayınlanır (GitHub Pages, alan adı `CNAME`).
+Etucho'nun tek sayfalık sitesi. Açılıştaki pencere İzmir'in havasını izler: yağmur, fırtına, kar, sis, bulut, açık hava; gece ve gündüz. Derleme adımı yok, dosyalar olduğu gibi yayınlanır (GitHub Pages, alan adı `CNAME`).
 
 | Dosya | Görev |
 |---|---|
@@ -8,16 +8,17 @@ Etucho'nun tek sayfalık sitesi. Gökyüzü İzmir'in havasını izler: yağmur,
 | `assets/css/site.css` | Görünüm. Hava ve gece renkleri en üstteki değişkenlerde |
 | `assets/js/hava.js` | İzmir havası (MET Norway, CC BY 4.0, anahtar gerekmez), önbellek, gündüz/gece hesabı |
 | `assets/js/sahne.js` | Gökyüzü, yıldırım, yağmur, kar, ses |
-| `assets/js/site.js` | Menü, teşhis, kayıp hesabı, talep formu |
+| `assets/js/site.js` | Menü, teşhis, hesap cümlesi, talep formları |
+| `assets/js/referanslar.js`, `assets/data/referanslar.json` | Referanslar |
 | `assets/js/hesap.js` | Fiyat hesaplayıcı |
 | `assets/js/fiyatlar.js`, `assets/data/pricing.json` | Fiyatlar. İkisini birlikte değiştirin; hizmet listesindeki "başlar" fiyatları `index.html` içindedir |
 
 ## Denemek
 
-`python3 -m http.server` ile açın. Belirli bir hava için adrese `?hava=firtina-gece` ekleyin. Değerler: `acik parcali bulutlu sis yagmur firtina kar`, sonuna `-gunduz` veya `-gece`.
+`npm run dev` ile açın (Node 22.18+, paket kurulmaz). Belirli bir hava için adrese `?hava=firtina-gece` ekleyin. Değerler: `acik parcali bulutlu sis yagmur firtina kar`, sonuna `-gunduz` veya `-gece`.
 
-## Talep formu
+## Talep formu ve teslim belgesi
 
-`index.html` içindeki `data-lead-endpoint` boşken form, doldurulmuş bir WhatsApp mesajı açar. Chobi Flow'a bağlamak için buraya sunucu fonksiyonunun adresini yazın; form `etucho.lead.v1` JSON'unu oraya gönderir. GitHub Pages sunucu kodu çalıştırmaz, fonksiyon başka bir yerde durmalıdır. API anahtarını bu depoya koymayın.
+Formlar `data-lead-endpoint` adresindeki sunucu köprüsüne gider (`api/leads.ts`, Cloudflare Workers). Adres boşken doldurulmuş bir WhatsApp mesajı açılır. API anahtarını bu depoya koymayın. Kurulum, tasarım tokenları, referans ekleme, doğrulama ve geri alma: [HANDOFF.md](HANDOFF.md).
 
 Saat Kulesi görselleri Blender ile üretildi.
