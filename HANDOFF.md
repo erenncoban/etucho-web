@@ -121,7 +121,7 @@ Her sayfanın başlığı, açıklaması, canonical adresi ve `og:` / `twitter:`
 
 ### Hava kaynağı (`assets/js/hava.js`)
 
-Önce Open-Meteo, yanıt vermezse MET Norway sorulur. **Open-Meteo'nun ücretsiz adresi [kullanım koşullarına](https://open-meteo.com/en/terms) göre yalnızca ticari olmayan kullanım içindir** (1 Ocak 2027'de bakıldı). Yayından önce ya ücretli plana geçin ya da dosyadaki `SIRA` listesinden `"openmeteo"` değerini silin; site MET Norway ile aynı şekilde çalışır. Silerseniz `index.html` hava panelindeki ve `kvkk/index.html` içindeki kaynak adını da değiştirin.
+Veri MET Norway'den gelir: ücretsizdir, anahtar istemez ve kaynak belirtmek koşuluyla ticari sitede kullanılabilir (CC BY 4.0). Kaynak adı hava panelinde yazar, kaldırmayın.
 
 ## 4. Chobi Flow köprüsü
 
@@ -217,8 +217,5 @@ Kesintide kaybolan talep olmaması için ziyaretçi her başarısız gönderimde
 
 - "Biz kimiz" bölümündeki taahhütler: tek sayfalık aylık rapor, her ay tek ana öncelik, kimlerle çalışmadığınız.
 - KVKK metni bir hukukçuya okutulmadı. Cloudflare üzerinden yurt dışına aktarım ihtimali metne eklendi.
-- Open-Meteo'nun ticari kullanım koşulu (bölüm 3, Hava kaynağı).
-- Randevu kartındaki "ofiste kahve" ifadesi: ziyaretçi ağırlayabileceğiniz bir ofis yoksa değiştirin.
-- Sitede iki WhatsApp numarası var: sabit düğme 0531 831 37 84, sayfa içi düğmeler ve form mesajları 0546 229 94 22.
 - Gerçek bir telefonda hız ölçülmedi.
 - Köprü gerçek Chobi Flow'a karşı çalıştırılmadı; bölüm 4'teki B adımı sizde.

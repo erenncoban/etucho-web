@@ -25,6 +25,11 @@ test("her sayfada WhatsApp düğmesi yeni sekmede açılır", () => {
   for (const s of SAYFALAR) assert.match(oku(s.dosya), /<a class="wa" href="https:\/\/wa\.me\/905318313784\?text=Merhaba,%20Etucho%20hakkında%20bilgi%20almak%20istiyorum\." target="_blank" rel="noopener"/, s.dosya);
 });
 
+test("bütün WhatsApp bağlantıları aynı numaraya gider", () => {
+  const nolar = [...SAYFALAR.map((s) => oku(s.dosya)), oku("assets/js/site.js")].flatMap((h) => [...h.matchAll(/(?:wa\.me\/|whatsapp: ")(\d+)/g)].map((m) => m[1]));
+  assert.ok(nolar.length >= 6); assert.deepEqual([...new Set(nolar)], ["905318313784"]);
+});
+
 test("bütün formlarda görünmez honeypot var", () => {
   const f = oku("index.html").match(/<form[\s\S]*?<\/form>/g)!; assert.equal(f.length, 2);
   for (const x of f) { assert.match(x, /class="hp" aria-hidden="true"/); assert.match(x, /name="website_url" tabindex="-1" autocomplete="off"/); }

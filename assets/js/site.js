@@ -2,7 +2,7 @@
    Talepler leadEndpoint adresindeki sunucu köprüsüne gider (api/leads.ts). Chobi Flow'a tarayıcıdan istek atılmaz, anahtar burada yoktur.
    Adres boşken talep, hazır bir WhatsApp mesajı olarak açılır. */
 {
-  const CONFIG = { leadEndpoint: document.documentElement.dataset.leadEndpoint || "", whatsapp: "905462299422" };
+  const CONFIG = { leadEndpoint: document.documentElement.dataset.leadEndpoint || "", whatsapp: "905318313784" };
   const kok = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const sakin = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
   const ust = $("#ust");
@@ -39,7 +39,6 @@
     hd.setAttribute("aria-label", canli ? `İzmir şimdi ${derece}, ${d.ad}. Hava ayarları` : sec ? `${d.baslik} görünümü seçili. Hava ayarları` : "Hava ayarları");
     $("#hava-uzun").textContent = canli ? `İzmir şimdi ${derece}, ${d.ad}` : sec ? `${d.baslik} görünümündesiniz` : d.kaynak === "yok" ? "İzmir’in hava durumu alınamadı" : "İzmir’in hava durumu yükleniyor";
     $("#hava-alt").textContent = canli ? `Rüzgâr saatte ${Math.round(d.ruzgar)} km. Sayfanın gökyüzü bu veriye göre değişir.` : sec ? "Bu, seçtiğiniz bir örnek. İzmir’in şu anki havası değil." : d.kaynak === "yok" ? "Veri gelene kadar bulutlu gökyüzü gösteriliyor. Yarım saatte bir yeniden denenir." : "";
-    const met = d.veren === "metno", veri = $("#hava-veri"); veri.textContent = met ? "MET Norway" : "Open-Meteo"; veri.href = met ? "https://api.met.no/" : "https://open-meteo.com/";
     $("#canli").hidden = !(sec && window.EtuchoHava.canliVar);
     $$("input[name=hv]").forEach(i => (i.checked = i.value === d.tur));
     const z = window.EtuchoHava.secili; $$("input[name=zm]").forEach(i => (i.checked = i.value === (z ? z.zaman : "simdi")));
