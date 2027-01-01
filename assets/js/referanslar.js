@@ -6,12 +6,6 @@
   const el = (etiket, sinif, metin) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; if (metin) e.textContent = metin; return e; };
   const gizle = () => { bolum.hidden = true; document.querySelectorAll('a[href="#isler"]').forEach(a => (a.hidden = true)); };
 
-  /* Satır başına 2 ve 3 blok; son satırda tek başına blok kalmaz. */
-  function genislikler(n) {
-    const g = []; let sira = 0;
-    while (n > 0) { const r = n === 1 ? [12] : n === 3 ? [4, 4, 4] : n === 2 || n === 4 || sira % 2 === 0 ? (sira % 4 ? [5, 7] : [7, 5]) : [4, 4, 4]; g.push(...r); n -= r.length; sira++; }
-    return g;
-  }
   function kart(k) {
     const a = el("article", "is"), bas = el("header");
     bas.append(el("h3", "", k.musteri), el("p", "is-yer", `${k.sektor}, ${k.konum}`)); if (k.ornek) bas.append(el("span", "ornek", "Örnek kayıt"));
@@ -30,8 +24,8 @@
     suzgec.replaceChildren(...["", ...Object.keys(AD).filter(say)].map(h => { const b = el("button", "", h ? AD[h] : "Tüm işler"); b.type = "button"; b.dataset.h = h; b.append(el("span", "", String(h ? say(h) : hepsi.length))); return b; }));
     [...new Set(hepsi.map(k => k.sektor))].sort((a, b) => a.localeCompare(b, "tr")).forEach(s => sektor.append(new Option(s, s)));
     const ciz = () => {
-      const gor = kartlar.filter(({ k }) => (!durum.h || k.hizmetler.includes(durum.h)) && (!durum.s || k.sektor === durum.s)), g = genislikler(gor.length);
-      kartlar.forEach(x => (x.e.hidden = !gor.includes(x))); gor.forEach((x, i) => { x.e.style.setProperty("--g", g[i]); x.e.classList.toggle("bas", i === 0); x.e.classList.toggle("fazla", i > 3); });
+      const gor = kartlar.filter(({ k }) => (!durum.h || k.hizmetler.includes(durum.h)) && (!durum.s || k.sektor === durum.s));
+      kartlar.forEach(x => (x.e.hidden = !gor.includes(x))); gor.forEach((x, i) => { x.e.classList.toggle("fazla", i > 3); });
       liste.classList.toggle("kisa", gor.length > 4); hepsiD.textContent = `Kalan ${gor.length - 4} işi de göster`;
       suzgec.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.h === durum.h));
       sayi.textContent = gor.length ? `${hepsi.length} işten ${gor.length} tanesi gösteriliyor.` : "Bu iki seçime uyan iş yok. Sektörü değiştirin ya da tüm işlere dönün.";

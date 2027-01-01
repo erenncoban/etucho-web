@@ -1,6 +1,6 @@
 # etucho.com
 
-Etucho'nun tek sayfalık sitesi. Açılıştaki pencere İzmir'in havasını izler: yağmur, fırtına, kar, sis, bulut, açık hava; gece ve gündüz. Derleme adımı yok, dosyalar olduğu gibi yayınlanır (GitHub Pages, alan adı `CNAME`).
+Etucho'nun tek sayfalık sitesi. Açılış sahnesi İzmir'in havasını izler: yağmur, fırtına, kar, sis, bulut, açık hava; gece ve gündüz. Derleme adımı yok, dosyalar olduğu gibi yayınlanır (GitHub Pages, alan adı `CNAME`).
 
 | Dosya | Görev |
 |---|---|

@@ -21,12 +21,13 @@
   function havaYaz(d) {
     const canli = d.kaynak === "canli", sec = d.kaynak === "secim", derece = canli ? `${Math.round(d.derece)}°` : "";
     kok.dataset.hava = d.tur; kok.dataset.zaman = d.gunduz < .5 ? "gece" : "gunduz";
-    $("#hava-simge").setAttribute("href", "#h-" + d.tur);
+    ["#hava-simge", "#gs-simge"].forEach(s => $(s).setAttribute("href", "#h-" + d.tur));
+    $("#gs-derece").textContent = derece; $("#gs-ad").textContent = canli ? `İzmir şimdi ${d.ad}` : sec ? `${d.baslik} görünümü seçili` : "İzmir";
     $("#hava-kisa").textContent = canli ? `İzmir ${derece}` : sec ? d.baslik : "İzmir";
     hd.setAttribute("aria-label", canli ? `İzmir şimdi ${derece}, ${d.ad}. Hava ayarları` : sec ? `${d.baslik} görünümü seçili. Hava ayarları` : "Hava ayarları");
     $("#hava-uzun").textContent = canli ? `İzmir şimdi ${derece}, ${d.ad}` : sec ? `${d.baslik} görünümündesiniz` : d.kaynak === "yok" ? "İzmir’in hava durumu alınamadı" : "İzmir’in hava durumu yükleniyor";
     $("#hava-alt").textContent = canli ? `Rüzgâr saatte ${Math.round(d.ruzgar)} km. Sayfanın gökyüzü bu veriye göre değişir.` : sec ? "Bu, seçtiğiniz bir örnek. İzmir’in şu anki havası değil." : d.kaynak === "yok" ? "Veri gelene kadar bulutlu gökyüzü gösteriliyor. Yarım saatte bir yeniden denenir." : "";
-    $("#hava-not").textContent = canli ? NOT[d.tur] : sec ? `${d.baslik} görünümü seçili. Pencere normalde İzmir’in şu anki havasını gösterir.` : "";
+    $("#hava-not").textContent = canli ? NOT[d.tur] : sec ? "Bu alan normalde İzmir’in şu anki havasını gösterir." : d.kaynak === "yok" ? "Hava durumu alınamadı." : "Hava durumu yükleniyor.";
     $("#canli").hidden = !(sec && window.EtuchoHava.canliVar);
     $$("input[name=hv]").forEach(i => (i.checked = i.value === d.tur));
     const z = window.EtuchoHava.secili; $$("input[name=zm]").forEach(i => (i.checked = i.value === (z ? z.zaman : "simdi")));
@@ -43,10 +44,17 @@
   const acilis = $("#acilis"), hes = $("#hesapla"), son = $("#iletisim"), mc = $("#mobil-cta");
   let bekle = 0;
   function kaydir() {
-    bekle = 0; const a = acilis.getBoundingClientRect(), h = hes.getBoundingClientRect(), s = son.getBoundingClientRect(), v = innerHeight;
+    bekle = 0; ust.classList.toggle("kati", scrollY > 24); const a = acilis.getBoundingClientRect(), h = hes.getBoundingClientRect(), s = son.getBoundingClientRect(), v = innerHeight;
     mc.classList.toggle("acik", a.bottom < v * .5 && !(h.top < v * .8 && h.bottom > v * .3) && s.top > v * .8);
   }
   addEventListener("scroll", () => { if (!bekle) bekle = requestAnimationFrame(kaydir); }, { passive: true }); addEventListener("resize", kaydir); kaydir();
+
+  /* hizmet kartı açılırken komşuları yumuşakça yer değiştirir */
+  const gecis = f => document.startViewTransition && !sakin() ? document.startViewTransition(f) : f();
+  $$(".hizmet").forEach((d, i) => {
+    d.style.viewTransitionName = "hz-" + i;
+    d.firstElementChild.addEventListener("click", e => { e.preventDefault(); gecis(() => { const v = !d.open; $$(".hizmet[open]").forEach(x => (x.open = false)); d.open = v; }); });
+  });
 
   /* teşhis */
   $$("input[name=dert]").forEach(i => i.addEventListener("change", () => $$("[data-cevap]").forEach(c => (c.hidden = c.dataset.cevap !== i.value))));

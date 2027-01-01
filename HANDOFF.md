@@ -28,56 +28,56 @@ Form adresi boş olduğu sürece site WhatsApp'a yönlendirir. Yani siteyi önce
 
 ## 2. Tasarım
 
-**Fikir:** sayfa kesilmiş levhalardan oluşur, İzmir'e açılan tek bir pencere vardır. Hava yalnızca pencerede belirgindir; sayfa zemininde soluk bir doku olarak kalır, başlığa çarpar, yazıların arkasından geçer.
+**Fikir:** İzmir'de yağmurlu bir sahil akşamı. Açılış ekranını Saat Kulesi sahnesi doldurur; sayfanın kalanı koyu arduvaz zemin, buz beyazı yazı ve tek bir sıcak renktir. O renk kordondaki lambaların ışığından gelir ve yalnızca eylemde, seçili durumda ve sonuç sayılarında kullanılır.
 
 ### Renk tokenları (`assets/css/site.css`, `:root`)
 
-| Token | Gündüz | Gece | Kullanım |
-|---|---|---|---|
-| `--mor` | `#7654D8` | aynı | Ana düğme, seçili durum, hesap bölümü zemini |
-| `--derin` | `#4B2FB0` | aynı | Düğme üzerine gelince, teşhis levhası |
-| `--gece` | `#16112B` | aynı | Fiyat sonuç kartı |
-| `--lime` | `#C8F169` | aynı | Yalnızca logo noktası ve fiyat sayısı |
-| `--zemin` / `--ton` | havaya göre | `#1B1534` / `#241D43` | Bölüm zeminleri, dönüşümlü |
-| `--metin` / `--soluk` | `#16112B` / `#453F63` | `#F3F1FC` / `#C0B8E0` | Yazı |
-| `--kuyu` / `--kuyu-2` | `#16112B` / `#261E49` | `#0E0A1F` / `#1F183B` | Referanslar ve iletişim |
-| `--vurgu`, `--hata`, `--cizgi` | `#4B2FB0`, `#A11822`, `#9B9BB6` | `#C3B3FA`, `#FFA3A8`, `#574D82` | Bağlantı, hata, ayırıcı |
+| Token | Değer | Kullanım |
+|---|---|---|
+| `--dip` | `#0A121C` | Referans bölümü, fiyat kartı, alt bilgi |
+| `--zemin` / `--ton` | `#0F1A27` / `#142233` | Bölüm zeminleri, dönüşümlü; `--zemin` form alanlarının da zemini |
+| `--levha` / `--levha-2` | `#1A2B3F` / `#22374F` | Kart / üzerine gelinen ya da seçili kart |
+| `--cizgi` / `--kenarlik` | `#31485F` / `#6C859E` | Ayırıcı / form alanı ve düğme kenarı |
+| `--metin` / `--soluk` | `#EDF3F8` / `#AFC0D0` | Yazı / ikincil yazı |
+| `--lamba` / `--lamba-2` | `#F2A85C` / `#FFC07D` | Ana düğme, seçim, sonuç sayısı / üzerine gelme |
+| `--hata` | `#FFA69C` | Form hatası |
 
-Zemin tonları `[data-hava=…]` satırlarında, gece renkleri `[data-zaman=gece]` satırında değişir.
+Logo sitede tek renkli kullanılır (buz beyazı, turuncu nokta). Sekme simgesi marka moruyla kalmıştır.
 
 ### Yazı tokenları
 
-| Token | Değer | Kullanım |
-|---|---|---|
-| `--fd` | Special Gothic Expanded | Büyük başlıklar, sayılar |
-| `--fs` | Special Gothic 500, 700 | Düğme, form, menü, alt başlık |
-| `--ff` | Literata 400, 600 | Gövde metni |
-| `--t-dev` / `--t-1` / `--t-2` | 44–126 px / 30–66 px / 21–28 px | h1 / h2 / h3 |
-| `--t-g` / `--t-k` | 18 px / 16 px | Gövde / etiket |
+Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geniş kesimdir (`font-stretch:112.5%`).
 
-Fontlar `assets/fonts` içindedir, ücretsiz OFL lisanslıdır (`LISANS.txt`). Dosyalarda yalnızca Türkçe ve Batı Avrupa karakterleri vardır.
+| Token | Değer | Satır yüksekliği | Kullanım |
+|---|---|---|---|
+| `--t-dev` | 42–88 px | 1 | h1 |
+| `--t-1` | 31–50 px | 1,08 | h2 |
+| `--t-2` / `--t-3` | 20–24 px / 19 px | 1,25–1,35 | h3, kart başlığı |
+| `--t-b` | 18–20 px | 1,55 | Bölüm girişi, en çok 38em |
+| `--t-g` / `--t-k` | 17 px / 15 px | 1,65 / 1,45 | Gövde / etiket |
 
 ### Boşluk, hareket, kırılımlar
 
-- Boşluk: `--b1` 8, `--b2` 16, `--b3` 24, `--b4` 40, `--b5` 64 px; `--b6` bölüm boşluğu 80–160 px. Sayfa en çok 1360 px, sütun arası `--sutun`. Köşe yuvarlaklığı, gölge ve süs gradyanı yoktur.
-- Hareket: `--hizli` 140 ms (renk), `--orta` 260 ms (açılma, seçim kayması). Süzgeç geçişi 320 ms. "Hareketi azalt" tercihi açıksa hepsi durur.
+- Boşluk: `--b1` 8, `--b2` 16, `--b3` 24, `--b4` 32, `--b5` 56 px; `--bolum` 80–144 px. İçerik en çok 1200 px. Köşe: düğme ve alan `--r1` 8 px, kart `--r2` 14 px.
+- Hareket: `--gecis` 200 ms (renk, kenar), 260 ms (kart kalkması, sekme çizgisi), 300 ms (süzgeç ve hizmet kartlarının yer değiştirmesi), eğri `--cik`. "Hareketi azalt" tercihi açıksa hepsi durur.
 
 | Genişlik | Değişen |
 |---|---|
-| 1120 px altı | Menü düğmeye iner, hizmet fiyatı alta geçer |
-| 900 px altı | Tek sütun, pencere yazının altına iner, alt eylem çubuğu çıkar, referanslarda ilk 4 iş görünür |
-| 600 px altı | Küçük başlık ölçeği, süzgeç yana kayar |
+| 1120 px altı | Menü düğmeye iner, referanslar iki sütun, sekmeler yana kayar |
+| 900 px altı | Bölümler tek sütun, fiyat kartı formun altına iner, alt eylem çubuğu çıkar, ilk 4 referans görünür |
+| 600 px altı | Bütün kartlar tek sütun, hava göstergesi tam genişlik |
 
 ### Bileşenler
 
 | Bileşen | Yer | Durumlar ve davranış |
 |---|---|---|
-| Düğme `.btn` | `-ana`, `-cizgi`, `-acik`, `-ghost`, `-sm` | Üzerine gelme, odak, basılı, pasif, gönderiliyor |
-| Açılış `#acilis` | `sahne.js`, `hava.js` | 7 hava, gündüz/gece. Veri yoksa bulutlu. WebGL yoksa düz gökyüzü. Yıldırım 12–24 saniyede bir, yalnızca pencerede. Ses ancak ziyaretçi açarsa |
+| Düğme `.btn` | `-ana`, `-cizgi`, `-cam`, `-acik`, `-ghost`, `-sm` | Üzerine gelme, odak, basılı, pasif, gönderiliyor |
+| Açılış `#acilis` | `sahne.js`, `hava.js` | 7 hava, gündüz/gece. Veri yoksa bulutlu. WebGL yoksa düz gökyüzü. Yıldırım 12–24 saniyede bir. `.gosterge` anlık dereceyi ve havayı yazar. Ses ancak ziyaretçi açarsa |
 | Teşhis | `data-cevap`, `data-sec` | Seçilen cümle hesaplayıcıda hizmeti işaretler |
+| Hizmet kartı `.hizmet` | `site.js` | Tıklanınca satırı kaplar ve içeriği açar; aynı anda tek kart açık kalır |
 | Referanslar `#isler` | `referanslar.js` | Hizmet ve sektör süzgeci, boş sonuç iletisi, veri yoksa bölüm ve menü bağlantısı gizlenir |
 | Hesap cümlesi `#kacak` | `site.js` | Yazılabilir sayılar; boş ya da sınır dışı değer düzeltilir |
-| Fiyat hesaplayıcı | `hesap.js`, `fiyatlar.js` | 3 adım. Sonuç kartının rengi ve yapısı sizin kararınızla sabittir |
+| Fiyat hesaplayıcı | `hesap.js`, `fiyatlar.js` | 3 adım. Sonuç kartının yapısı ilk sürümdeki gibidir, rengi yeni palete uyar |
 | Formlar `form[data-lead]` | `site.js` | Alan hatası, gönderiliyor, 6 saniye sonra "Hâlâ deniyoruz", yoğunluk, başarısız (yazılanlar durur, WhatsApp seçeneği), başarılı |
 
 **Erişilebilirlik:** odak sırası sayfa sırasıdır; Esc menüyü ve hava panelini kapatıp odağı geri verir; form hatasında odak ilk hatalı alana gider; süzgeç sonucu ve form iletileri ekran okuyucuya duyurulur. Yedi hava görünümünde otomatik WCAG 2.2 AA taraması ihlalsizdir.
@@ -104,7 +104,7 @@ Dosyadaki dokuz kayıt **uydurma örnektir**. `"ornek": true` olan kayıtlar `et
 
 - `hizmetler` değerleri: `dijital-reklam`, `sosyal-medya`, `web-tasarim`, `seo`, `buyume-stratejisi`, `marka-kimligi`, `yazilim-otomasyon`.
 - `deger` en çok 14, `musteri` en çok 45, `sorun` ve `cozum` en çok 160 karakter olsun. `baglanti` isteğe bağlıdır.
-- İlk kayıt mor vitrin bloğudur. Süzgeçler, sektör listesi ve sayılar kendiliğinden güncellenir.
+- Kartlar dosyadaki sırayla dizilir ve eşit yüksekliktedir. Süzgeçler, sektör listesi ve sayılar kendiliğinden güncellenir.
 - Sayıyı panelden aldığınız rapora dayandırın ve müşterinin yazılı onayını saklayın.
 - Örneklerin canlıda da görünmesini isterseniz `canliSitedeOrnekGoster` değerini `true` yapın; üzerlerinde "Örnek kayıt" yazmaya devam eder. Önermiyoruz.
 
