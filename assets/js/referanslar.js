@@ -1,40 +1,33 @@
-/* Referanslar. Veri: assets/data/referanslar.json. Örnek kayıtlar (ornek:true) etucho.com'da gösterilmez. */
+/* Referanslar. Veri: assets/data/referanslar.json. Logosu olmayan markanın adı yazıyla görünür. */
 {
-  const bolum = document.getElementById("isler"), liste = document.getElementById("is-liste"), suzgec = document.getElementById("is-suzgec"), sektor = document.getElementById("is-sektor"), sayi = document.getElementById("is-sayi"), hepsiD = document.getElementById("is-hepsi");
-  const AD = { "dijital-reklam": "Dijital reklam", "sosyal-medya": "Sosyal medya", "web-tasarim": "Web sitesi", seo: "SEO", "buyume-stratejisi": "Büyüme stratejisi", "marka-kimligi": "Marka kimliği", "yazilim-otomasyon": "Yazılım ve otomasyon" };
-  const CANLI = /(^|\.)etucho\.com$/.test(location.hostname);
+  const bolum = document.getElementById("isler"), liste = document.getElementById("is-liste"), suzgec = document.getElementById("is-suzgec"), sayi = document.getElementById("is-sayi");
+  const DURUM = { aktif: "Aktif müşteriler", tamam: "Tamamlanan işler", partner: "Partner ajanslarla", yakinda: "Yakında başlıyor" };
   const el = (etiket, sinif, metin) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; if (metin) e.textContent = metin; return e; };
   const gizle = () => { bolum.hidden = true; document.querySelectorAll('a[href="#isler"]').forEach(a => (a.hidden = true)); };
 
-  function kart(k) {
-    const a = el("article", "is"), bas = el("header");
-    bas.append(el("h3", "", k.musteri), el("p", "is-yer", `${k.sektor}, ${k.konum}`)); if (k.ornek) bas.append(el("span", "ornek", "Örnek kayıt"));
-    const s = el("p", "is-sonuc"); s.append(el("strong", "", k.sonuc.deger), el("span", "", k.sonuc.aciklama));
-    const d = el("dl"); [["Sorun", k.sorun], ["Yaptığımız", k.cozum], ["Hizmet", k.hizmetler.map(h => AD[h] || h).join(", ")]].forEach(([t, m]) => { const g = el("div"); g.append(el("dt", "", t), el("dd", "", m)); d.append(g); });
-    a.append(bas, s, d);
-    if (/^https:\/\//.test(k.baglanti || "")) { const l = el("a", "", "Siteyi aç"); l.href = k.baglanti; l.rel = "noopener"; l.setAttribute("aria-label", `${k.musteri} sitesini aç`); a.append(l); }
-    return a;
+  function marka(k) {
+    const li = el("li", "ref" + (k.logo ? "" : " yazili"));
+    if (k.logo) { const k1 = el("span", "ref-l"), i = new Image(k.logo.en, k.logo.boy); i.alt = ""; i.loading = "lazy"; i.decoding = "async"; i.src = k.logo.dosya; k1.append(i); li.append(k1); }
+    li.append(el("h4", "", k.ad)); if (k.hizmet) li.append(el("p", "", k.hizmet));
+    return li;
   }
   function kur(veri) {
-    const hepsi = (veri.kayitlar || []).filter(k => k.musteri && k.sonuc && (!k.ornek || !CANLI || veri.canliSitedeOrnekGoster));
-    if (!hepsi.length) return gizle();
-    document.getElementById("is-ornek-not").hidden = !hepsi.some(k => k.ornek);
-    const kartlar = hepsi.map(k => ({ k, e: kart(k) })), durum = { h: "", s: "" }; liste.replaceChildren(...kartlar.map(x => x.e));
-    const say = h => hepsi.filter(k => k.hizmetler.includes(h)).length;
-    suzgec.replaceChildren(...["", ...Object.keys(AD).filter(say)].map(h => { const b = el("button", "", h ? AD[h] : "Tüm işler"); b.type = "button"; b.dataset.h = h; b.append(el("span", "", String(h ? say(h) : hepsi.length))); return b; }));
-    [...new Set(hepsi.map(k => k.sektor))].sort((a, b) => a.localeCompare(b, "tr")).forEach(s => sektor.append(new Option(s, s)));
+    const hepsi = (veri.kayitlar || []).filter(k => k.ad && DURUM[k.durum]); if (!hepsi.length) return gizle();
+    const gruplar = Object.keys(DURUM).map(d => ({ d, k: hepsi.filter(x => x.durum === d) })).filter(g => g.k.length).map(({ d, k }) => {
+      const e = el("section", "ref-g d-" + d), h = el("h3", "", DURUM[d]), u = el("ul"); h.id = "ref-" + d; e.setAttribute("aria-labelledby", h.id); e.dataset.d = d; u.append(...k.map(marka)); e.append(h, u); return { d, e, n: k.length };
+    });
+    liste.replaceChildren(...gruplar.map(g => g.e)); let secili = "";
+    suzgec.replaceChildren(...[{ d: "", n: hepsi.length }, ...gruplar].map(({ d, n }) => { const b = el("button", "", DURUM[d] || "Tümü"); b.type = "button"; b.dataset.d = d; b.append(el("span", "", String(n))); return b; }));
     const ciz = () => {
-      const gor = kartlar.filter(({ k }) => (!durum.h || k.hizmetler.includes(durum.h)) && (!durum.s || k.sektor === durum.s));
-      kartlar.forEach(x => (x.e.hidden = !gor.includes(x))); gor.forEach((x, i) => { x.e.classList.toggle("fazla", i > 3); });
-      liste.classList.toggle("kisa", gor.length > 4); hepsiD.textContent = `Kalan ${gor.length - 4} işi de göster`;
-      suzgec.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.h === durum.h));
-      sayi.textContent = gor.length ? `${hepsi.length} işten ${gor.length} tanesi gösteriliyor.` : "Bu iki seçime uyan iş yok. Sektörü değiştirin ya da tüm işlere dönün.";
+      gruplar.forEach(g => (g.e.hidden = !!secili && g.d !== secili));
+      suzgec.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.d === secili));
     };
-    hepsiD.addEventListener("click", () => { const ilk = liste.querySelector(".fazla:not([hidden]) h3"); liste.classList.remove("kisa"); ilk.tabIndex = -1; ilk.focus(); });
-    const degis = () => document.startViewTransition && !matchMedia("(prefers-reduced-motion:reduce)").matches ? document.startViewTransition(ciz) : ciz();
-    suzgec.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { durum.h = b.dataset.h; degis(); } });
-    sektor.addEventListener("change", () => { durum.s = sektor.value; degis(); });
-    kartlar.forEach((x, i) => (x.e.style.viewTransitionName = "is-" + i)); ciz();
+    suzgec.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return; secili = b.dataset.d;
+      document.startViewTransition && !matchMedia("(prefers-reduced-motion:reduce)").matches ? document.startViewTransition(ciz) : ciz();
+      sayi.textContent = secili ? `${DURUM[secili]}: ${gruplar.find(g => g.d === secili).n} marka` : `${hepsi.length} marka gösteriliyor`;
+    });
+    ciz();
   }
   const gomulu = document.getElementById("referans-veri");
   (gomulu ? Promise.resolve(JSON.parse(gomulu.textContent)) : fetch("assets/data/referanslar.json").then(r => { if (!r.ok) throw r.status; return r.json(); })).then(kur).catch(e => { console.error("referanslar.json okunamadı:", e); gizle(); });

@@ -46,7 +46,7 @@ Logo rehberdeki yatay logonun kendisidir: mor ikon, koyu yazı, mor nokta. Yeşi
 
 ### Yazı tokenları
 
-Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geniş kesimdir (`font-stretch:112.5%`).
+Tek aile: Inter 4 değişken font (OFL, `assets/fonts/LISANS-Inter.txt`), marka rehberindeki gibi. Büyük yazıda Inter Display kesimi kendiliğinden devreye girer (`opsz` ekseni).
 
 | Token | Değer | Satır yüksekliği | Kullanım |
 |---|---|---|---|
@@ -63,8 +63,8 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 
 | Genişlik | Değişen |
 |---|---|
-| 1120 px altı | Menü düğmeye iner, referanslar iki sütun, sekmeler yana kayar |
-| 900 px altı | Bölümler tek sütun, fiyat kartı formun altına iner, alt eylem çubuğu çıkar, ilk 4 referans görünür |
+| 1120 px altı | Menü düğmeye iner, referanslar dört sütun (aktifler iki), sekmeler yana kayar |
+| 900 px altı | Bölümler tek sütun, fiyat kartı formun altına iner, alt eylem çubuğu çıkar |
 | 600 px altı | Bütün kartlar tek sütun, hava daveti tam genişlik |
 
 ### Bileşenler
@@ -73,7 +73,7 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 |---|---|---|
 | Düğme `.btn` | `-ana`, `-cizgi`, `-cam`, `-acik`, `-ghost`, `-sm` | Üzerine gelme, odak, basılı, pasif, gönderiliyor |
 | Açılış `#acilis` | `sahne.js`, `hava.js` | 7 hava, gündüz/gece. Veri yoksa bulutlu. WebGL yoksa düz gökyüzü. Yıldırım 12–24 saniyede bir. Ses ancak ziyaretçi açarsa |
-| Hava daveti `#mesaj` | `site.js` `DAVET`, `SICAK` | Ana düğmenin üstünde. Yağmur, fırtına, kar ve 30 derece üstünde online görüşmeye, diğer havalarda kahveye çağırır. Veri yoksa "Kahve eşliğinde ya da online, 30 dakikada tanışalım." |
+| Hava daveti `#mesaj` | `site.js` `DAVET`, `SICAK` | Ana düğmenin üstünde. Yağmur, fırtına, kar ve 30 derece üstünde online görüşmeye, diğer havalarda kahveye çağırır. Veri yoksa "Kahve eşliğinde ya da online, 15 dakikada tanışalım." |
 | WhatsApp düğmesi `.wa` | Üç sayfanın sonunda | Sağ altta sabit, `0531 831 37 84`. 900 px altında alt eylem çubuğunun sağında durur |
 | Randevu kartı `#randevu` | `index.html` | Google Takvim iframe'i. Google çerez (NID) yerleştirdiği için çerez izni varsa kendiliğinden, yoksa "Takvimi göster" düğmesiyle yüklenir. Ayrıca yeni sekme bağlantısı vardır |
 | Çıkış teklifi `#cikis` | `bildirim.js` | Masaüstünde imleç pencerenin üstünden çıkınca (ilk 4 saniye hariç), mobilde 20 saniyeden sonra parmakla hızlı yukarı kaydırınca. Oturumda bir kez. Form doldurulurken, talep gönderildikten sonra ve randevu bölümü ekrandayken çıkmaz |
@@ -81,7 +81,7 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 | Çerez onayı `.cerez` | `cerez.js`, her sayfa | İki eşit düğme. Seçim 180 gün saklanır, alt bilgideki "Çerez tercihleri" ile değişir |
 | Teşhis | `data-cevap`, `data-sec` | Seçilen cümle hesaplayıcıda hizmeti işaretler |
 | Hizmet kartı `.hizmet` | `site.js` | Tıklanınca satırı kaplar ve içeriği açar; aynı anda tek kart açık kalır |
-| Referanslar `#isler` | `referanslar.js` | Hizmet ve sektör süzgeci, boş sonuç iletisi, veri yoksa bölüm ve menü bağlantısı gizlenir |
+| Referanslar `#isler` | `referanslar.js` | Duruma göre dört grup ve sekme; veri yoksa bölüm ve menü bağlantısı gizlenir |
 | Hesap cümlesi `#kacak` | `site.js` | Yazılabilir sayılar; boş ya da sınır dışı değer düzeltilir |
 | Fiyat hesaplayıcı | `hesap.js`, `fiyatlar.js` | 3 adım. Sonuç kartının yapısı ilk sürümdeki gibidir, rengi yeni palete uyar |
 | Formlar `form[data-lead]` | `site.js` | Alan hatası, gönderiliyor, 6 saniye sonra "Hâlâ deniyoruz", yoğunluk, başarısız (yazılanlar durur, WhatsApp seçeneği), başarılı |
@@ -92,27 +92,18 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 
 ### Referanslar: `assets/data/referanslar.json`
 
-Dosyadaki dokuz kayıt **uydurma örnektir**. `"ornek": true` olan kayıtlar `etucho.com` üzerinde gösterilmez; gerçek iş yoksa bölüm de, menüdeki bağlantısı da gizlenir. Gerçek iş eklemek için:
+Kayıtlar ajansın verdiği gerçek marka listesidir (2 Ocak 2027). Yeni marka eklemek için:
 
 ```json
-{
-  "ornek": false,
-  "musteri": "Müşterinin yazılı onay verdiği ad",
-  "sektor": "Gıda",
-  "konum": "İzmir",
-  "hizmetler": ["dijital-reklam", "seo"],
-  "sorun": "Bir ya da iki cümle.",
-  "cozum": "Bir ya da iki cümle.",
-  "sonuc": { "deger": "%24", "aciklama": "neyin, ne kadar sürede değiştiği" },
-  "baglanti": "https://ornek-site.com"
-}
+{ "ad": "Marka adı", "durum": "aktif", "hizmet": "Web tasarım", "logo": { "dosya": "assets/img/referans/marka.webp", "en": 120, "boy": 30 } }
 ```
 
-- `hizmetler` değerleri: `dijital-reklam`, `sosyal-medya`, `web-tasarim`, `seo`, `buyume-stratejisi`, `marka-kimligi`, `yazilim-otomasyon`.
-- `deger` en çok 14, `musteri` en çok 45, `sorun` ve `cozum` en çok 160 karakter olsun. `baglanti` isteğe bağlıdır.
-- Kartlar dosyadaki sırayla dizilir ve eşit yüksekliktedir. Süzgeçler, sektör listesi ve sayılar kendiliğinden güncellenir.
-- Sayıyı panelden aldığınız rapora dayandırın ve müşterinin yazılı onayını saklayın.
-- Örneklerin canlıda da görünmesini isterseniz `canliSitedeOrnekGoster` değerini `true` yapın; üzerlerinde "Örnek kayıt" yazmaya devam eder. Önermiyoruz.
+- `durum`: `aktif`, `tamam`, `partner` (partner ajans aracılığıyla) ya da `yakinda`. Sekmeler ve sayılar kendiliğinden güncellenir.
+- `hizmet` ve `logo` isteğe bağlıdır. Logo yoksa marka adı yazıyla görünür.
+- Logo saydam zeminli ve kenarları kırpılmış olsun. Ekranda en çok 136 x 46 px görünür; dosyayı üç kat büyük kaydedin.
+- Logolar markaların kendi sitelerinden alındı (Southwind: Wikipedia). Beyaz olan dördü (İzmir Büyükşehir, Dokuz Eylül, Özgörkey, Genx) açık zeminde görünsün diye koyuya çevrildi.
+- Logosu eksik olanlar: Ozzan Jewellery, Kara Kuvvetleri 2. Ordu, Promotrop, Ülker, Anadolu Efes, Bamboo Hotel, Dalyan Boutique Hotel.
+- Sonuç ya da sayı yazacaksanız rapora dayandırın ve müşterinin yazılı onayını saklayın.
 
 ### Diğerleri
 
@@ -228,7 +219,7 @@ Bitince panelden test kaydını silin, test anahtarını iptal edin, `.dev.vars`
 | Köprünün yeni sürümü bozuk | `npx wrangler@4 rollback` |
 | Anahtar sızdı | Chobi Flow panelinden iptal edin, yenisini `secret put` ile girin. Siteyi yeniden yayınlamak gerekmez |
 | Site bozuk | GitHub'da birleştirilen pull request sayfasında "Revert". Önceki "yapım aşamasında" sayfası geri gelir |
-| Referanslarda yanlış kayıt | `"ornek": true` yapın; canlıdan hemen kalkar |
+| Referanslarda yanlış kayıt | Satırı `referanslar.json` dosyasından silip yayınlayın |
 
 Kesintide kaybolan talep olmaması için ziyaretçi her başarısız gönderimde hazır WhatsApp mesajını görür.
 
@@ -236,7 +227,7 @@ Kesintide kaybolan talep olmaması için ziyaretçi her başarısız gönderimde
 
 - "Biz kimiz" bölümündeki taahhütler: tek sayfalık aylık rapor, her ay tek ana öncelik, kimlerle çalışmadığınız.
 - KVKK metni bir hukukçuya okutulmadı. Cloudflare üzerinden yurt dışına aktarım ihtimali metne eklendi.
-- Çalışma saatleri (hafta içi 09.00 ile 19.00) hem sayfada hem JSON-LD şemasında; doğrulayın.
-- Çıkış teklifi 15 dakika, randevu kartı 30 dakika diyor.
+- Google Takvim randevu sayfası 60 dakikalık; sitede görüşme 15 dakika yazıyor. Takvimde süreyi 15 dakika yapın.
+- Referans logolarının kullanım izni: özellikle Kara Kuvvetleri, İzmir Büyükşehir Belediyesi, Dokuz Eylül Üniversitesi, dernekler, partner ajans işleri ve Anadolu Efes.
 - Gerçek bir telefonda hız ölçülmedi.
 - Köprü gerçek Chobi Flow'a karşı çalıştırılmadı; bölüm 4'teki B adımı sizde.

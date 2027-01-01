@@ -22,7 +22,7 @@
   const DAVET = {
     yagmur: ["online", "Islanmayın, online tanışalım."], firtina: ["online", "Bu havada yola çıkmayın, online tanışalım."], kar: ["online", "Yollar karlı, online tanışalım."],
     sicak: ["online", "Bu sıcakta yola çıkmayın, online tanışalım."], acik: ["kahve", "Hava güzel, bir kahve içip tanışalım."], parcali: ["kahve", "Tam kahve havası, gelin tanışalım."],
-    bulutlu: ["kahve", "Tam kahve havası, gelin tanışalım."], sis: ["kahve", "Sis dağılana kadar bir kahve içelim."], yok: ["kahve", "Kahve eşliğinde ya da online, 30 dakikada tanışalım."]
+    bulutlu: ["kahve", "Tam kahve havası, gelin tanışalım."], sis: ["kahve", "Sis dağılana kadar bir kahve içelim."], yok: ["kahve", "Kahve eşliğinde ya da online, 15 dakikada tanışalım."]
   };
   function davetYaz(d, derece) {
     const canli = d.kaynak === "canli", kuru = ["acik", "parcali", "bulutlu"].includes(d.tur), sicak = canli && kuru && d.derece >= SICAK;

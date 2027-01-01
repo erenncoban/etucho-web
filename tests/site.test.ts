@@ -65,3 +65,8 @@ test("JSON-LD geçerli ve sayfadaki bilgilerle aynı", () => {
 test("aktivite kayıtları: metin dolu, örnekler işaretli", () => {
   for (const k of JSON.parse(oku("assets/data/aktivite.json")).kayitlar) { assert.ok(k.metin.length > 10 && k.metin.length <= 90, k.metin); assert.equal(typeof k.ornek, "boolean"); }
 });
+
+test("referanslar: 26 marka, durum geçerli, logo dosyası yerinde", () => {
+  const k = JSON.parse(oku("assets/data/referanslar.json")).kayitlar; assert.equal(k.length, 26); assert.equal(new Set(k.map((x: { ad: string }) => x.ad)).size, 26);
+  for (const x of k) { assert.ok(["aktif", "tamam", "partner", "yakinda"].includes(x.durum), x.ad); if (x.logo) { assert.ok(oku(x.logo.dosya).length > 500, x.ad); assert.ok(x.logo.en <= 136 && x.logo.boy <= 46, x.ad); } }
+});
