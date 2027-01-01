@@ -1,0 +1,4 @@
+# Bu dosyayı .dev.vars adıyla kopyalayın. .dev.vars Git'e girmez.
+CHOBI_API_KEY=
+CHOBI_API_BASE_URL=https://chobiflow.chobidigital.tr
+ALLOWED_ORIGINS=http://localhost:8130

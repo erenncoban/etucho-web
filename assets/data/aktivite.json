@@ -1,0 +1,10 @@
+{
+  "aciklama": "Sol alttaki bildirimler. ornek:true olanlar etucho.com'da gösterilmez. Gerçekleşen bir iş için ornek:false yazın, firma adı vermeyin ya da yazılı onay alın. tarih isteğe bağlıdır ve olduğu gibi yazılır.",
+  "saniye": { "ilk": 7, "goster": 7, "ara": 20 },
+  "kayitlar": [
+    { "ornek": true, "metin": "İzmir’den bir e-ticaret markası strateji görüşmesi planladı" },
+    { "ornek": true, "metin": "Yeni bir kurumsal web projesi yayına alındı" },
+    { "ornek": true, "metin": "Bir restoran markasının reklam kampanyası başladı" },
+    { "ornek": true, "metin": "Bir üretici firmanın marka kimliği teslim edildi" }
+  ]
+}

@@ -1,93 +1,192 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-hava="bulutlu" data-zaman="gece" data-lead-endpoint="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Etucho | Sizin için yenileniyoruz</title>
-<meta name="description" content="Etucho; markalar için büyüme stratejisi, dijital reklam ve yazılım üreten ajans. Yeni sitemiz çok yakında.">
-<meta name="theme-color" content="#16112B">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<meta property="og:title" content="Etucho | Sizin için yenileniyoruz">
-<meta property="og:description" content="Büyüme stratejisi, dijital reklam ve yazılım. Yeni sitemiz çok yakında.">
-<meta property="og:image" content="https://etucho.com/assets/og.png">
+<!-- meta -->
+<title>Etucho | Büyüme stratejisi, dijital reklam ve yazılım ajansı</title>
+<meta name="description" content="Etucho büyüme stratejinizi kurar, reklamlarınızı yönetir, satışınızı hızlandıran siteyi ve yazılımı geliştirir. Tahmini bütçenizi üç adımda hesaplayın.">
+<link rel="canonical" href="https://etucho.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Etucho">
+<meta property="og:title" content="Etucho | Büyümenizi havaya bırakmayın">
+<meta property="og:description" content="Büyüme stratejisi, dijital reklam, web sitesi ve yazılım. Tahmini bütçenizi üç adımda hesaplayın.">
 <meta property="og:url" content="https://etucho.com/">
-<link rel="preload" href="/assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Inter";src:url(/assets/Inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter Display";src:url(/assets/InterDisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--ink:#16112B;--violet:#7654D8;--soft:#A994F0;--lav:#EEE9FC;--muted:#B9AEE0;--line:#2E2650}
-*{box-sizing:border-box;margin:0}
-html,body{height:100%}
-body{min-height:100svh;display:flex;flex-direction:column;background:var(--ink);color:#fff;
-  font:400 1.0625rem/1.6 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
-.bg{position:fixed;inset:0;pointer-events:none;z-index:0}
-.bg::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-22vmax;top:-26vmax;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(118,84,216,.55),rgba(118,84,216,0))}
-.bg svg{position:absolute;right:-12vmax;top:-12vmax;width:62vmax;height:62vmax;opacity:.5}
-.wrap{position:relative;z-index:1;width:100%;max-width:1120px;margin:0 auto;padding:clamp(24px,5vw,48px)}
-header{display:flex;align-items:center}
-header img{height:36px;width:auto}
-main{flex:1;display:flex;align-items:center}
-.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:22px}
-.kicker::before{content:"";width:28px;height:2px;background:var(--soft);border-radius:2px}
-.stork{display:block;width:clamp(240px,30vw,400px);margin:0 0 18px -10px}
-.stork img{display:block;width:100%;height:auto}
-@media (prefers-reduced-motion:no-preference){
-  .stork{animation:fly-in 1.8s cubic-bezier(.2,.7,.2,1) both}
-  .stork img{animation:bob 3.4s ease-in-out 1.8s infinite}
-  @keyframes fly-in{from{opacity:0;transform:translate(-140px,40px) rotate(-4deg)}to{opacity:1;transform:none}}
-  @keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
-}
-h1{font-family:"Inter Display","Inter",system-ui,sans-serif;font-weight:700;font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.03em;max-width:12ch;text-wrap:balance}
-h1 span{color:var(--soft)}
-.lead{margin-top:20px;max-width:36rem;color:var(--muted);font-size:clamp(1.0625rem,1.6vw,1.25rem);text-wrap:pretty}
-.services{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
-.services li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.9375rem;color:var(--lav);background:rgba(255,255,255,.03)}
-.contact{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
-.contact p{color:var(--muted);font-size:.9375rem;width:100%}
-.contact a{color:#fff;text-decoration:none;font-weight:400;border-bottom:1px solid var(--violet);padding-bottom:2px;transition:border-color .2s,color .2s}
-.contact a:hover,.contact a:focus-visible{color:var(--lav);border-color:var(--soft)}
-a:focus-visible{outline:2px solid var(--soft);outline-offset:4px;border-radius:2px}
-footer{color:#7E73A8;font-size:.8125rem}
-footer .wrap{padding-top:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (prefers-reduced-motion:no-preference){
-  .bg svg{animation:spin 120s linear infinite}
-  @keyframes spin{to{transform:rotate(360deg)}}
-}
-</style>
+<meta property="og:image" content="https://etucho.com/assets/img/og-site.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Açık bir günde İzmir Saat Kulesi ve “Büyümenizi havaya bırakmayın.” başlığı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Etucho | Büyümenizi havaya bırakmayın">
+<meta name="twitter:description" content="Büyüme stratejisi, dijital reklam, web sitesi ve yazılım. Tahmini bütçenizi üç adımda hesaplayın.">
+<meta name="twitter:image" content="https://etucho.com/assets/img/og-site.jpg">
+<meta name="twitter:image:alt" content="Açık bir günde İzmir Saat Kulesi ve “Büyümenizi havaya bırakmayın.” başlığı">
+<!-- /meta -->
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["ProfessionalService", "LocalBusiness"], "@id": "https://etucho.com/#org", "name": "Etucho", "url": "https://etucho.com/", "logo": "https://etucho.com/assets/img/logo-512.png", "image": "https://etucho.com/assets/img/og-site.jpg", "description": "Etucho; markalar için büyüme stratejisi kuran, dijital reklam yöneten, web sitesi ve yazılım geliştiren ajanstır.", "email": "eren@etucho.com", "telephone": "+905318313784", "address": {"@type": "PostalAddress", "addressLocality": "İzmir", "addressRegion": "İzmir", "addressCountry": "TR"}, "areaServed": {"@type": "Country", "name": "Türkiye"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}], "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+905318313784", "email": "eren@etucho.com", "availableLanguage": "tr"}, "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Dijital ajans hizmetleri", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Büyüme stratejisi", "description": "Satışı nerede kaybettiğinizi buluruz, 90 günlük bir plana çeviririz."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dijital reklam yönetimi", "description": "Meta, Google, TikTok ve LinkedIn bütçenizi satış hedefiyle yönetiriz."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sosyal medya yönetimi", "description": "Aylık planı çıkarır, tasarımı ve Reels videolarını üretir, yayınlarız."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Web sitesi tasarımı", "description": "Kurumsal site, kampanya sayfası ve e-ticaret sitesi tasarlar, kodlarız."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "SEO", "description": "Müşterinizin Google’da aradığı konularda sitenizi öne taşırız."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marka kimliği", "description": "Logo, renk, yazı tipi ve marka dilini tek rehberde toplarız."}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Yazılım ve otomasyon", "description": "Talepleri CRM’e bağlar, panel ve mobil uygulama geliştiririz."}}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Fiyat hesaplayıcıdaki rakamlar kesin mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, tahmini aralıklardır. Kesin teklif, 15 dakikalık ücretsiz ön görüşmede ihtiyacınızı netleştirdikten sonra yazılı olarak verilir. Hesaplayıcı, bütçenizin hangi aralıkta olacağını önceden görmeniz için var."}}, {"@type": "Question", "name": "Ne kadar sürede dönüş yapıyorsunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Mesai saatlerinde gelen taleplere 24 saat içinde dönüyoruz. Acil konular için WhatsApp veya telefonla doğrudan ulaşabilirsiniz."}}, {"@type": "Question", "name": "Uzun süreli sözleşme şartı var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Aylık hizmetlerde ilk dönem için 3 ay öneriyoruz, çünkü sağlıklı test ve optimizasyon bu süreyi ister. Sonrasında aylık devam edebilirsiniz."}}, {"@type": "Question", "name": "Reklam hesapları ve veriler kime ait?", "acceptedAnswer": {"@type": "Answer", "text": "Size. Reklam hesapları, analitik ve sosyal medya hesapları sizin adınıza açılır; biz yalnızca yetkili kullanıcı olarak çalışırız."}}, {"@type": "Question", "name": "Reklam bütçesi sizin ücretinize dahil mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Reklam bütçesi doğrudan sizin kartınızdan Meta, Google veya TikTok’a ödenir. Bizim ücretimiz yönetim ve üretim içindir; böylece harcamanın tamamını siz görürsünüz."}}, {"@type": "Question", "name": "Sadece tek bir hizmet alabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Üç ve üzeri hizmet aldığınızda %10 paket avantajı uygulanır."}}]}]}</script>
 </head>
 <body>
-<div class="bg" aria-hidden="true">
-  <svg viewBox="0 0 200 200" fill="none" stroke="#A994F0">
-    <circle cx="100" cy="100" r="30" stroke-opacity=".35"/>
-    <circle cx="100" cy="100" r="50" stroke-opacity=".25"/>
-    <circle cx="100" cy="100" r="70" stroke-opacity=".18" stroke-dasharray="2 4"/>
-    <circle cx="100" cy="100" r="92" stroke-opacity=".12"/>
-    <circle cx="150" cy="65" r="2.2" fill="#A994F0" stroke="none" fill-opacity=".8"/>
-    <circle cx="35" cy="142" r="1.6" fill="#A994F0" stroke="none" fill-opacity=".6"/>
-  </svg>
-</div>
-<header class="wrap"><img src="/assets/logo.svg" alt="etucho." width="110" height="36"></header>
-<main>
-  <div class="wrap">
-    <picture class="stork"><source srcset="/assets/leylek.webp" type="image/webp"><img src="/assets/leylek.png" width="900" height="564" alt="Ağzında Etucho bohçası taşıyan leylek" fetchpriority="high"></picture>
-    <h1>Sizin için <span>yenileniyoruz.</span></h1>
-    <p class="lead">Markaların büyümesi için strateji, reklam ve yazılımı bir araya getirdiğimiz yeni sitemizi hazırlıyoruz. Çok yakında buradayız.</p>
-    <ul class="services" aria-label="Hizmetlerimiz">
-      <li>Büyüme stratejisi</li>
-      <li>Dijital reklam</li>
-      <li>Yazılım</li>
-    </ul>
-    <div class="contact">
-      <p>Beklemek istemiyorsanız bize hemen yazın:</p>
-      <a href="mailto:talha@etucho.com">talha@etucho.com</a>
-      <a href="mailto:eren@etucho.com">eren@etucho.com</a>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h-acik" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3 7 7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7"/></symbol><symbol id="h-parcali" viewBox="0 0 24 24"><path d="M8.2 6.3A4 4 0 0 1 15.6 8M12 1.8v1.6M4.9 4.7l1.1 1.1M19 4.7l-1.1 1.1"/><path d="M7.5 20a4 4 0 0 1-.4-8 5.4 5.4 0 0 1 10.3 1.2A3.5 3.5 0 0 1 17 20Z"/></symbol><symbol id="h-bulutlu" viewBox="0 0 24 24"><path d="M7 19a4.5 4.5 0 0 1-.4-9 6 6 0 0 1 11.5 1.4A3.9 3.9 0 0 1 17.6 19Z"/></symbol><symbol id="h-sis" viewBox="0 0 24 24"><path d="M4 9h13M7 5h10M3 13h18M6 17h12M9 21h8"/></symbol><symbol id="h-yagmur" viewBox="0 0 24 24"><path d="M7 15a4.2 4.2 0 0 1-.4-8.4 5.8 5.8 0 0 1 11 1.3A3.6 3.6 0 0 1 17.3 15Z"/><path d="m8.5 18-1 3M12.5 18l-1 3M16.5 18l-1 3"/></symbol><symbol id="h-firtina" viewBox="0 0 24 24"><path d="M7 14a4.2 4.2 0 0 1-.4-8.4 5.8 5.8 0 0 1 11 1.3A3.6 3.6 0 0 1 17.3 14"/><path d="m12.8 11-3 5h4l-2.6 5.5"/></symbol><symbol id="h-kar" viewBox="0 0 24 24"><path d="M7 14a4.2 4.2 0 0 1-.4-8.4 5.8 5.8 0 0 1 11 1.3A3.6 3.6 0 0 1 17.3 14Z"/><path d="M8 18h.01M12 17.5h.01M16 18h.01M10 21h.01M14 21h.01" stroke-width="2.6"/></symbol><symbol id="h-sicak" viewBox="0 0 24 24"><path d="M14 14.2V5a2.5 2.5 0 0 0-5 0v9.2a4.5 4.5 0 1 0 5 0Z"/><path d="M11.5 9v8M18 5h3M18 9h2M18 13h3"/></symbol><symbol id="h-kahve" viewBox="0 0 24 24"><path d="M4 10h12.5v5.5a4.5 4.5 0 0 1-4.5 4.5H8.5A4.5 4.5 0 0 1 4 15.5Z"/><path d="M16.5 11.5h1.3a2.7 2.7 0 0 1 0 5.4h-1.4M8 3.5c-.8 1.1.8 2 0 3.2M12.3 3.5c-.8 1.1.8 2 0 3.2"/></symbol><symbol id="h-online" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.7 6-3.2v9l-6-3.2"/></symbol><symbol id="h-takvim" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 2.5V7M16 2.5V7M8 14h.01M12 14h.01M16 14h.01"/></symbol><symbol id="h-konum" viewBox="0 0 24 24"><path d="M12 21.5s7-6.3 7-11.7a7 7 0 0 0-14 0c0 5.4 7 11.7 7 11.7Z"/><circle cx="12" cy="9.7" r="2.5"/></symbol></svg>
+
+<header class="ust" id="ust"><div class="sar">
+  <a class="logo" href="#icerik" aria-label="Etucho, sayfanın başı"><svg viewBox="4 4 77.2 20" width="131" height="34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E70F2"/><stop offset="1" stop-color="#4B2FB0"/></linearGradient></defs><rect x="4" y="4" width="20" height="20" rx="5.6" fill="url(#lg)"/><path fill="#fff" d="M13.3 19.4C15.68 19.4 17.57 18.05 17.93 16.1H15.44C15.19 16.86 14.45 17.35 13.39 17.35C11.95 17.35 11.11 16.41 11.07 14.97H18.03V14.23C18.03 11.25 16.09 9.16 13.21 9.16C10.4 9.16 8.4 11.3 8.4 14.29C8.4 17.27 10.33 19.4 13.3 19.4ZM11.08 13.22C11.23 12 12.04 11.24 13.26 11.24C14.5 11.24 15.32 12 15.45 13.22Z"/><circle cx="20.18" cy="17.68" r="1.5" fill="#C8F169"/><path class="l-y" d="M34.06 18.59C36.01 18.59 37.57 17.48 37.86 15.88H35.82C35.61 16.5 35.01 16.91 34.13 16.91C32.95 16.91 32.27 16.14 32.23 14.95H37.95V14.35C37.95 11.89 36.36 10.18 33.99 10.18C31.68 10.18 30.04 11.94 30.04 14.39C30.04 16.84 31.63 18.59 34.06 18.59ZM32.24 13.52C32.37 12.51 33.03 11.89 34.03 11.89C35.05 11.89 35.72 12.51 35.83 13.52ZM43.39 10.36H41.74V8.17H39.49V10.36H38.11V12.12H39.49V16.27C39.49 17.74 40.31 18.41 42.08 18.41H43.39V16.65H42.52C41.92 16.65 41.74 16.47 41.74 15.92V12.12H43.39ZM46.95 18.57C48.11 18.57 48.92 18.06 49.46 17.14V18.41H51.66V10.36H49.42V14.83C49.42 16.08 48.78 16.64 47.85 16.64C46.91 16.64 46.37 16.07 46.37 14.99V10.36H44.12V15.4C44.12 17.43 45.24 18.57 46.95 18.57ZM56.55 18.59C58.69 18.59 60.23 17.24 60.33 15.38H58.14C58 16.23 57.49 16.78 56.58 16.78C55.46 16.78 54.78 15.86 54.78 14.39C54.78 12.92 55.45 11.99 56.58 11.99C57.48 11.99 58.05 12.55 58.16 13.37H60.33C60.19 11.5 58.67 10.18 56.55 10.18C54.14 10.18 52.52 11.9 52.52 14.39C52.52 16.88 54.13 18.59 56.55 18.59ZM63.38 13.94C63.38 12.69 64.03 12.13 64.96 12.13C65.9 12.13 66.44 12.7 66.44 13.78V18.41H68.68V13.37C68.68 11.34 67.57 10.2 65.86 10.2C64.72 10.2 63.92 10.69 63.38 11.57V7.06H61.14V18.41H63.38ZM73.61 18.59C76.06 18.59 77.7 16.91 77.7 14.39C77.7 11.87 76.06 10.18 73.61 10.18C71.17 10.18 69.53 11.87 69.53 14.39C69.53 16.91 71.17 18.59 73.61 18.59ZM73.61 16.77C72.52 16.77 71.79 15.89 71.79 14.39C71.79 12.89 72.53 12 73.61 12C74.7 12 75.44 12.89 75.44 14.39C75.44 15.89 74.71 16.77 73.61 16.77Z"/><circle class="l-m" cx="79.8" cy="17.08" r="1.33"/></svg></a>
+  <nav id="menu" aria-label="Ana menü"><a href="#hizmetler">Hizmetler</a><a href="#isler">Referanslar</a><a href="#biz">Biz kimiz</a><a href="#sss">Sorular</a><a href="#iletisim">İletişim</a></nav>
+  <button type="button" class="hava-dugme" id="hava-dugme" aria-expanded="false" aria-controls="hava-panel"><svg class="hs" aria-hidden="true"><use id="hava-simge" href="#h-bulutlu"/></svg><span id="hava-kisa">İzmir</span></button>
+  <a class="btn btn-ana btn-sm ust-cta" href="#hesapla">Bütçemi hesapla</a>
+  <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="menu" aria-label="Menü"><span></span><span></span></button>
+  <div class="hava-panel" id="hava-panel" hidden>
+    <p class="hp-b" id="hava-uzun">İzmir’in hava durumu yükleniyor.</p>
+    <p class="hp-k" id="hava-alt"></p>
+    <div class="hp-a"><button type="button" class="anahtar" id="ses" aria-pressed="false">Sesi aç</button><button type="button" class="anahtar" id="hareket" aria-pressed="false">Hareketi durdur</button></div>
+    <fieldset class="hp-s"><legend>Başka bir havada görün</legend><div class="hp-l"><label><input type="radio" name="hv" value="acik"><span><svg aria-hidden="true" class="hs"><use href="#h-acik"/></svg>Açık</span></label><label><input type="radio" name="hv" value="parcali"><span><svg aria-hidden="true" class="hs"><use href="#h-parcali"/></svg>Parçalı</span></label><label><input type="radio" name="hv" value="bulutlu"><span><svg aria-hidden="true" class="hs"><use href="#h-bulutlu"/></svg>Bulutlu</span></label><label><input type="radio" name="hv" value="sis"><span><svg aria-hidden="true" class="hs"><use href="#h-sis"/></svg>Sisli</span></label><label><input type="radio" name="hv" value="yagmur"><span><svg aria-hidden="true" class="hs"><use href="#h-yagmur"/></svg>Yağmur</span></label><label><input type="radio" name="hv" value="firtina"><span><svg aria-hidden="true" class="hs"><use href="#h-firtina"/></svg>Fırtına</span></label><label><input type="radio" name="hv" value="kar"><span><svg aria-hidden="true" class="hs"><use href="#h-kar"/></svg>Kar</span></label></div>
+    <div class="hp-z"><label><input type="radio" name="zm" value="simdi" checked><span>İzmir saati</span></label><label><input type="radio" name="zm" value="gunduz"><span>Gündüz</span></label><label><input type="radio" name="zm" value="gece"><span>Gece</span></label></div></fieldset>
+    <button type="button" class="btn btn-ana btn-sm" id="canli" hidden>İzmir’deki havaya dön</button>
+    <p class="hp-n">Veri: <a href="https://api.met.no/" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" rel="noopener">CC BY 4.0</a>.</p>
+  </div>
+</div></header>
+
+<main id="icerik">
+<section class="acilis" id="acilis" aria-labelledby="h1">
+  <div id="sahne" aria-hidden="true" data-kok="assets/img/sahne/"><canvas id="gok"></canvas><canvas id="simsek"></canvas>
+    <div id="sahne-fon"><svg id="saat" aria-hidden="true" viewBox="-50 -50 100 100"><path id="akrep" d="M-3.600 7 -2-30H2L3.600 7Z"/><path id="yelkovan" d="M-2.600 9-1.300-43H1.300L2.600 9Z"/></svg></div></div>
+  <canvas id="yagis" aria-hidden="true"></canvas>
+  <div class="sar">
+    <h1 id="h1" data-carp>Büyümenizi havaya bırakmayın.</h1>
+    <div class="acilis-y">
+      <p class="giris">Büyüme stratejinizi kurar, reklamınızı yönetir, satışı hızlandıran siteyi ve yazılımı geliştiririz.</p>
+      <div class="mesaj" id="mesaj" data-davet="yok"><svg class="hs" aria-hidden="true"><use id="ms-simge" href="#h-kahve"/></svg><strong id="ms-derece"></strong><p aria-live="polite"><b id="ms-ad">İzmir’den merhaba</b><span id="ms-soz">Kahve eşliğinde ya da online, 15 dakikada tanışalım.</span></p><a href="#randevu"><svg class="hs" aria-hidden="true"><use id="ms-tip" href="#h-kahve"/></svg>Saat seçin</a></div>
+      <div class="eylem"><a class="btn btn-ana" data-yuzey href="#hesapla">Bütçemi hesapla</a><a class="btn btn-cam" data-yuzey href="https://wa.me/905318313784?text=Merhaba%20Etucho%2C%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20istiyorum." rel="noopener">WhatsApp’tan yazın</a></div>
     </div>
   </div>
+</section>
+
+<section class="bant teshis-b" aria-labelledby="dert-h"><div class="sar teshis">
+  <div class="t-sol"><h2 id="dert-h">Satış nerede takılıyor?</h2><p class="alt">Size en yakın cümleyi seçin, nereden başlayacağımızı görün.</p>
+  <div class="dertler" role="radiogroup" aria-labelledby="dert-h"><label class="dert"><input type="radio" name="dert" value="0" checked><span>Reklam veriyoruz, satış gelmiyor.</span></label><label class="dert"><input type="radio" name="dert" value="1"><span>Talep geliyor, kimse yetişemiyor.</span></label><label class="dert"><input type="radio" name="dert" value="2"><span>Müşteri bizi Google’da bulamıyor.</span></label><label class="dert"><input type="radio" name="dert" value="3"><span>Markamız her yerde farklı görünüyor.</span></label><label class="dert"><input type="radio" name="dert" value="4"><span>Büyümek istiyoruz, nereden başlayacağımızı bilmiyoruz.</span></label></div></div>
+  <div class="cevaplar" aria-live="polite"><div class="cevap" data-cevap="0"><h3>Muhtemel neden</h3><p>Ya dönüşümler ölçülmüyordur ya da ziyaretçi açılış sayfasında vazgeçiyordur.</p><h3>İlk yapacağımız iş</h3><p>Reklam hesabınızın ölçüm kurulumunu ve açılış sayfanızı birlikte denetleriz. Sorun sayfadaysa bütçe artırmanızı önermeyiz.</p><h3>Bunun için gereken</h3><p class="gerek">Dijital reklam yönetimi ve web sitesi tasarımı</p><button type="button" class="btn btn-acik" data-sec="dijital-reklam,web-tasarim">Bu hizmetlerle hesapla</button></div><div class="cevap" data-cevap="1" hidden><h3>Muhtemel neden</h3><p>Talepler WhatsApp, form ve telefon arasında dağılıyor, geri dönüş gecikiyordur.</p><h3>İlk yapacağımız iş</h3><p>Bütün talepleri tek listede toplar, yeni talepte ekibinize anında bildirim göndeririz.</p><h3>Bunun için gereken</h3><p class="gerek">Yazılım ve otomasyon</p><button type="button" class="btn btn-acik" data-sec="yazilim-otomasyon">Bu hizmetlerle hesapla</button></div><div class="cevap" data-cevap="2" hidden><h3>Muhtemel neden</h3><p>Siteniz yavaş açılıyor, yanlış indeksleniyor ya da aranan konuları hiç anlatmıyordur.</p><h3>İlk yapacağımız iş</h3><p>Teknik SEO denetimi yapar, satış getirecek aramaları öncelik sırasına koyarız.</p><h3>Bunun için gereken</h3><p class="gerek">SEO ve web sitesi tasarımı</p><button type="button" class="btn btn-acik" data-sec="seo,web-tasarim">Bu hizmetlerle hesapla</button></div><div class="cevap" data-cevap="3" hidden><h3>Muhtemel neden</h3><p>Logo, renk ve dil için ortak bir kural yoktur; her paylaşım sıfırdan başlıyordur.</p><h3>İlk yapacağımız iş</h3><p>Marka rehberinizi çıkarır, ilk ayın içerik planını bu rehberle hazırlarız.</p><h3>Bunun için gereken</h3><p class="gerek">Marka kimliği ve sosyal medya yönetimi</p><button type="button" class="btn btn-acik" data-sec="marka-kimligi,sosyal-medya">Bu hizmetlerle hesapla</button></div><div class="cevap" data-cevap="4" hidden><h3>Muhtemel neden</h3><p>Kanallar arasında karşılaştırma yapacak ortak bir hedef ve ölçü eksiktir.</p><h3>İlk yapacağımız iş</h3><p>Pazarınıza, rakiplerinize ve satış verinize bakar, ilk 90 günün sırasını belirleriz.</p><h3>Bunun için gereken</h3><p class="gerek">Büyüme stratejisi</p><button type="button" class="btn btn-acik" data-sec="buyume-stratejisi">Bu hizmetlerle hesapla</button></div></div>
+</div></section>
+
+<section class="bant tonlu" id="hizmetler" aria-labelledby="hiz-h"><div class="sar">
+  <div class="bas"><h2 id="hiz-h">Yedi hizmet, tek hedef: daha çok satış</h2>
+  <p class="alt">Tek bir hizmetle başlayabilir, ihtiyacınız büyüdükçe diğerlerini ekleyebilirsiniz. Fiyatlar KDV hariç, en dar kapsam içindir.</p></div>
+  <div class="grup"><div class="grup-b"><h3>Yönü belirler</h3><p>Neyi, kime, hangi bütçeyle satacağınız netleşir.</p></div><div class="grup-l"><details class="hizmet" name="hizmet"><summary><span class="h-ad">Büyüme stratejisi</span><span class="h-oz">Satışı nerede kaybettiğinizi buluruz, 90 günlük bir plana çeviririz.</span><span class="h-fi">Tek seferlik 10.000 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Pazar ve rakip analizi: kim, hangi kanalda, hangi mesajla satıyor</li><li>Hedef kitle profilleri ve satın alma motivasyonları</li><li>Satış hunisi denetimi: ziyaretçiden müşteriye nerede kayıp var</li><li>Kanal ve bütçe dağılımı önerisi</li><li>Mesaj ve teklif stratejisi (neden sizden almalılar?)</li><li>Ölçüm planı: hangi KPI, hangi araçla, ne sıklıkla</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="buyume-stratejisi">Fiyatını hesapla</button></div></details><details class="hizmet" name="hizmet"><summary><span class="h-ad">Marka kimliği</span><span class="h-oz">Logo, renk, yazı tipi ve marka dilini tek rehberde toplarız.</span><span class="h-fi">Tek seferlik 10.000 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Marka konumlandırma ve ses tonu</li><li>Logo tasarımı ve varyasyonları</li><li>Renk paleti ve tipografi sistemi</li><li>Kartvizit ve kurumsal evrak tasarımı</li><li>Sosyal medya şablonları</li><li>Marka kullanım rehberi (PDF)</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="marka-kimligi">Fiyatını hesapla</button></div></details></div></div><div class="grup"><div class="grup-b"><h3>Müşteriyi getirir</h3><p>Sizi arayan da, henüz tanımayan da karşısında sizi bulur.</p></div><div class="grup-l"><details class="hizmet" name="hizmet"><summary><span class="h-ad">Dijital reklam yönetimi</span><span class="h-oz">Meta, Google, TikTok ve LinkedIn bütçenizi satış hedefiyle yönetiriz.</span><span class="h-fi">Aylık 5.200 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Hesap ve piksel kurulumu: Meta Pixel + Conversions API, Google Ads ve GA4 dönüşümleri</li><li>Hedef kitle, kreatif ve teklif testleri</li><li>Arama, Performance Max, Advantage+ ve yeniden pazarlama kampanyaları</li><li>Reklam metinleri ve isteğe bağlı görsel / kısa video üretimi</li><li>Haftalık optimizasyon ve bütçe kaydırma</li><li>Aylık sonuç raporu ve bir sonraki ayın planı</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="dijital-reklam">Fiyatını hesapla</button></div></details><details class="hizmet" name="hizmet"><summary><span class="h-ad">Sosyal medya yönetimi</span><span class="h-oz">Aylık planı çıkarır, tasarımı ve Reels videolarını üretir, yayınlarız.</span><span class="h-fi">Aylık 4.600 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Aylık içerik takvimi ve onay akışı</li><li>Marka kimliğinize uygun gönderi ve story tasarımları</li><li>Reels ve TikTok için kısa video kurgusu</li><li>Açıklama metinleri ve hashtag stratejisi</li><li>İsteğe bağlı yorum ve DM yanıtlama</li><li>Aylık performans raporu: erişim, etkileşim, profil ziyareti, tıklama</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="sosyal-medya">Fiyatını hesapla</button></div></details><details class="hizmet" name="hizmet"><summary><span class="h-ad">SEO</span><span class="h-oz">Müşterinizin Google’da aradığı konularda sitenizi öne taşırız.</span><span class="h-fi">Aylık 5.500 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Teknik SEO denetimi ve düzeltmeler (hız, indeksleme, yapısal veri)</li><li>Anahtar kelime ve rakip analizi</li><li>Sayfa içi optimizasyon: başlıklar, metinler, iç linkler</li><li>Aylık SEO içerikleri (blog, rehber, kategori metni)</li><li>Google İşletme Profili ve yerel SEO</li><li>Search Console takibi ve aylık sıralama raporu</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="seo">Fiyatını hesapla</button></div></details></div></div><div class="grup"><div class="grup-b"><h3>Satışa çevirir</h3><p>Gelen ziyaretçi talebe, talep satışa dönüşür.</p></div><div class="grup-l"><details class="hizmet" name="hizmet"><summary><span class="h-ad">Web sitesi tasarımı</span><span class="h-oz">Kurumsal site, kampanya sayfası ve e-ticaret sitesi tasarlar, kodlarız.</span><span class="h-fi">Tek seferlik 12.000 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Dönüşüm odaklı bilgi mimarisi ve sayfa kurgusu</li><li>Size özel arayüz tasarımı (hazır tema değil)</li><li>Satış odaklı metin yazarlığı</li><li>Mobil öncelikli, hızlı açılan altyapı (Core Web Vitals hedefli)</li><li>Teknik SEO: meta etiketler, yapısal veri, site haritası</li><li>Form, WhatsApp ve arama butonlarıyla kolay iletişim</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="web-tasarim">Fiyatını hesapla</button></div></details><details class="hizmet" name="hizmet"><summary><span class="h-ad">Yazılım ve otomasyon</span><span class="h-oz">Talepleri CRM’e bağlar, panel ve mobil uygulama geliştiririz.</span><span class="h-fi">Tek seferlik 18.000 TL’den başlar</span><span class="arti" aria-hidden="true"></span></summary><div class="h-ic"><ul><li>Form, reklam ve WhatsApp taleplerinin CRM’e otomatik aktarımı</li><li>Yeni talepte anında bildirim ve otomatik ilk mesaj</li><li>Özel yönetim paneli ve iş uygulamaları</li><li>iOS ve Android mobil uygulama</li><li>API entegrasyonları (ödeme, kargo, muhasebe, CRM)</li><li>Raporlama panelleri</li></ul><button type="button" class="btn btn-ana btn-sm" data-sec="yazilim-otomasyon">Fiyatını hesapla</button></div></details></div></div>
+</div></section>
+
+<section class="bant kuyu" id="isler" aria-labelledby="is-h"><div class="sar">
+  <h2 id="is-h">Birlikte çalıştığımız markalar</h2>
+  <div class="suzgec is-arac" id="is-suzgec" role="group" aria-label="Çalışma durumuna göre süz"></div>
+  <p class="sr" id="is-sayi" role="status"></p>
+  <div id="is-liste"><noscript><p>Küçük Mucizeler Çocuk Akademisi, Büşra Triko Ltd. Şti., Venus Akademie, Emin Optik, Ozzan Jewellery, Rekon Mimarlık, İzmir Büyükşehir Belediyesi, Dokuz Eylül Üniversitesi, Özgörkey Group, Kara Kuvvetleri Komutanlığı 2. Ordu, Genx Kongre, Promotrop, Ülker, Kaplan Yuvası Anaokulu, Habitat Derneği, Esas Holding, Anadolu Efes, Finar Kurumsal, Southwind Airlines, Yorglass, Kardiyovasküler Akademi Derneği, Diyabet Hemşireliği Derneği, Türk Hipertansiyon ve Böbrek Hastalıkları Derneği.</p></noscript></div>
+</div></section>
+
+<section class="bant" id="kacak" aria-labelledby="kac-h"><div class="sar">
+  <h2 id="kac-h">Bir kişi daha <br>ne kazandırır?</h2>
+  <div class="k-duzen"><p class="k-cumle">Siteme ayda <span class="k-sayi"><button type="button" data-k="k1" data-y="-1" aria-label="Aylık ziyaretçi, azalt">−</button><input type="number" inputmode="numeric" id="k1" aria-label="Aylık ziyaretçi" min="100" max="1000000" step="500" value="5000"><button type="button" data-k="k1" data-y="1" aria-label="Aylık ziyaretçi, artır">+</button></span> kişi geliyor. Her 100 kişiden <span class="k-sayi"><button type="button" data-k="k2" data-y="-1" aria-label="100 ziyaretçiden talep bırakan, azalt">−</button><input type="number" inputmode="numeric" id="k2" aria-label="100 ziyaretçiden talep bırakan" min="1" max="99" step="1" value="2"><button type="button" data-k="k2" data-y="1" aria-label="100 ziyaretçiden talep bırakan, artır">+</button></span> kişi talep bırakıyor. 100 talepten <span class="k-sayi"><button type="button" data-k="k3" data-y="-1" aria-label="100 talepten satın alan, azalt">−</button><input type="number" inputmode="numeric" id="k3" aria-label="100 talepten satın alan" min="1" max="100" step="1" value="15"><button type="button" data-k="k3" data-y="1" aria-label="100 talepten satın alan, artır">+</button></span> tanesi satışa dönüyor. Ortalama satışım <span class="k-son"><span class="k-sayi"><button type="button" data-k="k4" data-y="-1" aria-label="Ortalama satış tutarı, TL, azalt">−</button><input type="number" inputmode="numeric" id="k4" aria-label="Ortalama satış tutarı, TL" min="100" max="10000000" step="500" value="5000"><button type="button" data-k="k4" data-y="1" aria-label="Ortalama satış tutarı, TL, artır">+</button></span> TL.</span></p>
+  <div class="k-sonuc" aria-live="polite"><p>100 ziyaretçiden bir kişi daha talep bıraksa</p><p class="k-artis" id="k-artis"></p><p>Bugün: <span id="k-bugun"></span></p>
+  <p class="k-not">Başlangıç sayıları örnektir, kendi sayılarınızı yazın. Sonuç yalnızca bir çarpımdır, taahhüt değildir.</p></div></div>
+</div></section>
+
+<section class="bant" id="hesapla" aria-labelledby="hes-h"><div class="sar">
+  <h2 id="hes-h">Ne ödeyeceğinizi görüşmeden önce bilin</h2>
+  <p class="alt">Hizmeti seçin, kapsamı belirleyin, tahmini bütçenizi görün. Uygunsa aynı yerden teklif isteyin.</p>
+  <div class="wiz calc" id="hesapla-arac">
+<div class="wiz-main">
+<ol class="wiz-steps" aria-label="Hesaplama adımları"><li><button type="button" class="ws" data-step="1"><span class="n">1</span><span class="l">Hizmet seçimi</span></button></li><li><button type="button" class="ws" data-step="2"><span class="n">2</span><span class="l">Hizmet içeriği</span></button></li><li><button type="button" class="ws" data-step="3"><span class="n">3</span><span class="l">İletişim bilgileri</span></button></li></ol>
+<section class="wiz-panel" data-panel="1" aria-labelledby="ws1-h"><h3 id="ws1-h">Hangi hizmetlerle ilgileniyorsunuz?</h3><p class="muted small">Birden fazla seçebilirsiniz. 3 ve üzeri hizmette %10 paket avantajı uygulanır.</p>
+<fieldset class="cipsiz"><legend class="sr">Hizmetler</legend><div class="svc-pick" id="svc-pick"><label><input type="checkbox" name="svc" value="dijital-reklam"><span><b>Dijital reklam yönetimi</b><small>Meta, Google, TikTok ve LinkedIn reklamları</small></span></label><label><input type="checkbox" name="svc" value="sosyal-medya"><span><b>Sosyal medya yönetimi</b><small>İçerik planı, tasarım, Reels, topluluk yönetimi</small></span></label><label><input type="checkbox" name="svc" value="web-tasarim"><span><b>Web sitesi</b><small>Kurumsal site, landing page, e-ticaret</small></span></label><label><input type="checkbox" name="svc" value="seo"><span><b>SEO</b><small>Teknik SEO, içerik ve yerel görünürlük</small></span></label><label><input type="checkbox" name="svc" value="buyume-stratejisi"><span><b>Büyüme stratejisi</b><small>Pazar, rakip, funnel analizi ve 90 günlük plan</small></span></label><label><input type="checkbox" name="svc" value="marka-kimligi"><span><b>Marka kimliği</b><small>Logo, renk, tipografi ve kurumsal kimlik</small></span></label><label><input type="checkbox" name="svc" value="yazilim-otomasyon"><span><b>Yazılım ve otomasyon</b><small>CRM entegrasyonu, panel, mobil uygulama</small></span></label></div></fieldset>
+<div class="wiz-nav"><span></span><button type="button" class="btn btn-ana" data-go="2">Devam et</button></div></section>
+<section class="wiz-panel" data-panel="2" aria-labelledby="ws2-h" hidden><h3 id="ws2-h" class="sr">Hizmet içeriğini belirleyin</h3><div class="svc-tabs" id="svc-tabs"></div><div id="opts"></div>
+<div class="wiz-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="1">Geri</button><button type="button" class="btn btn-ana" data-next2><span class="t">İletişim bilgilerine geç</span></button></div></section>
+<section class="wiz-panel" data-panel="3" aria-labelledby="ws3-h" hidden><h3 id="ws3-h">Teklifinizi alın</h3><p class="muted small">Seçimleriniz ve tahmini bütçeniz talebinize eklenir. Mesai saatlerinde gelen taleplere 24 saat içinde dönüyoruz.</p>
+<form class="form" data-lead="fiyat-hesaplama" novalidate aria-labelledby="ws3-h">
+<p id="lead-summary" class="lead-sum" aria-live="polite"></p>
+<div class="row2"><div class="field"><label for="full_name">Ad soyad</label><input id="full_name" name="full_name" autocomplete="name" required><div class="err" data-err="full_name" aria-live="polite"></div></div>
+<div class="field"><label for="company">Firma / marka</label><input id="company" name="company" autocomplete="organization" placeholder="İsteğe bağlı"><div class="err"></div></div></div>
+<div class="row2"><div class="field"><label for="email">E-posta</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><div class="err" data-err="email" aria-live="polite"></div></div>
+<div class="field"><label for="phone">Telefon</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required><div class="err" data-err="phone" aria-live="polite"></div></div></div>
+<div class="row2"><div class="field"><label for="channel">Size nasıl ulaşalım?</label><select id="channel" name="channel"><option value="telefon">Telefonla arayın</option><option value="whatsapp">WhatsApp’tan yazın</option><option value="e-posta">E-posta gönderin</option></select></div>
+<div class="field"><label for="start">Ne zaman başlamak istersiniz?</label><select id="start" name="start"><option value="hemen">Hemen</option><option value="1-ay">1 ay içinde</option><option value="3-ay">1–3 ay içinde</option><option value="belirsiz" selected>Henüz araştırıyorum</option></select></div></div>
+<div class="field"><label for="message">Eklemek istedikleriniz</label><textarea id="message" name="message" rows="2" maxlength="2000" placeholder="İsteğe bağlı: web siteniz, hedefiniz, rakipleriniz…"></textarea></div>
+<div class="hp" aria-hidden="true"><label for="website_url">Bu alanı boş bırakın</label><input id="website_url" name="website_url" tabindex="-1" autocomplete="off"></div>
+<div><label class="consent" for="kvkk"><input type="checkbox" id="kvkk" name="kvkk" required><span><a href="kvkk/">KVKK aydınlatma metnini</a> okudum; talebim için benimle iletişime geçilmesini kabul ediyorum.</span></label><div class="err" data-err="kvkk" aria-live="polite"></div></div>
+<div class="err form-err" role="alert"></div>
+<div class="wiz-nav"><button type="button" class="btn btn-ghost btn-sm" data-go="2">Geri</button><button class="btn btn-ana" type="submit"><span data-gonder>Talebi gönder</span></button></div>
+</form></section>
+</div>
+<aside class="result" aria-labelledby="res-h"><h2 id="res-h">Tahmini bütçeniz</h2><div id="result-body" aria-live="polite"></div>
+<a class="btn btn-acik" id="to-lead" href="#hesapla-arac" data-go="3">Bu tahminle teklif iste</a>
+<p class="note">Fiyatlar KDV hariçtir. Aralık 2026 için piyasa ortalamasına göre hazırlanmış tahmini aralıklardır; kesin teklif ön görüşmeden sonra verilir.</p></aside>
+</div>
+</div></section>
+
+<section class="bant tonlu" id="surec" aria-labelledby="sur-h"><div class="sar">
+  <h2 id="sur-h">İlk 90 günde ne zaman ne olur?</h2>
+  <ol class="takvim"><li style="--b:1;--s:1"><span class="cubuk">1. hafta</span><h3>Keşif ve ölçüm</h3><p>15 dakikalık ücretsiz ön görüşme, hesap denetimi ve ölçüm kurulumu.</p></li><li style="--b:2;--s:2"><span class="cubuk">2–3. hafta</span><h3>Plan ve kurulum</h3><p>Kanal, mesaj ve bütçe planı. Kampanya ve sayfa hazırlığı.</p></li><li style="--b:4;--s:5"><span class="cubuk">4–8. hafta</span><h3>Yayın ve test</h3><p>Kitle, görsel ve teklif testleri. Her hafta bütçeyi en iyi çalışana kaydırırız.</p></li><li style="--b:9;--s:5"><span class="cubuk">9–13. hafta</span><h3>Büyütme</h3><p>Kazanan kampanyalara bütçe, otomasyonlar ve sonraki ayın planı.</p></li></ol>
+</div></section>
+
+<section class="bant biz" id="biz" aria-labelledby="biz-h"><div class="sar">
+  <div class="biz-bas"><h2 id="biz-h">İzmir’de üretir, sayıyla hesap veririz.</h2><p class="biz-giris">Etucho, İzmir merkezli bir büyüme ajansı. Reklamı, içeriği, siteyi ve yazılımı ayrı ayrı işler olarak görmüyoruz; hepsi aynı satışın parçaları. Bu yüzden hepsini aynı masada planlıyoruz.</p></div>
+  <div class="ilkeler"><div><h3>Önce arızanın yerini buluruz</h3><p>“Daha çok reklam verelim” cümlesi çoğu zaman yanlış yerden başlar. Ziyaretçi sayfada vazgeçiyorsa yeni bütçe yalnızca kaybı büyütür. İşe hesabınıza, sitenize ve satış kaydınıza bakarak başlarız. Ölçüm eksikse önce onu kurarız, çünkü ölçemediğimiz işi büyütmeyiz.</p></div><div><h3>Her ay tek bir öncelik seçeriz</h3><p>On iş birden başlatınca hangisinin işe yaradığı anlaşılmaz. Her ayın bir ana işi olur ve neden onu seçtiğimizi yazarız. İşe yaramayan bir şeyi fark ettiğimizde bunu önce bizden duyarsınız.</p></div><div><h3>İzmir bizim üretim yerimiz</h3><p>Metin, tasarım, kampanya ve kod burada, birbirini duyan insanların elinden çıkar. İzmir’deyseniz masada, değilseniz ekranda buluşuruz; iki durumda da karşınızda işi yapan kişi olur. Sayfanın üstündeki gökyüzü de bu yüzden İzmir’in gökyüzü.</p></div></div>
+  <div class="biz-alt"><div class="biz-elde"><h3>Ay sonunda elinizde ne olur?</h3><dl class="elde"><div><dt>Dört sorunun yanıtı</dt><dd>Ne harcandı, ne geldi, ne değişti, sırada ne var? Rapor bu kadar, tek sayfa ve düz Türkçe.</dd></div><div><dt>Kendi hesaplarınız</dt><dd>Reklam, analitik ve sosyal medya hesapları sizin adınıza açılır. Ayrılsanız da sizde kalır.</dd></div><div><dt>Yazılı kapsam</dt><dd>Fiyat ve iş listesi baştan yazılıdır. Sonradan kalem eklenmez.</dd></div></dl></div>
+  <div class="biz-hayir"><h3>Kimlerle çalışmayız?</h3><p>İlk ay için satış garantisi isteyenlerle ve sayılarını paylaşmak istemeyenlerle anlaşamayız. Bunu ilk görüşmede söylemek iki tarafa da zaman kazandırır.</p></div></div>
+  <div class="ekip"><div class="kisi"><h3>Ebutalha Uyar</h3><p>Kurucu ortak. Markanın hedefini rakamlara çevirir; reklam, içerik ve yazılımın aynı plana bakmasını sağlar.</p><p class="kisi-i"><a href="tel:+905462299422">0546 229 94 22</a><a href="mailto:talha@etucho.com">talha@etucho.com</a></p></div><div class="kisi"><h3>Eren Çoban</h3><p>Kurucu ortak. Kampanyaların ve yazılımların arkasındaki sistemi kurar; ölçümün, otomasyonun ve raporun doğru çalışmasından sorumludur.</p><p class="kisi-i"><a href="tel:+905318313784">0531 831 37 84</a><a href="mailto:eren@etucho.com">eren@etucho.com</a></p></div></div>
+</div></section>
+
+<section class="bant tonlu" id="sss" aria-labelledby="sss-h"><div class="sar sss">
+  <h2 id="sss-h">Karar vermeden önce sorulanlar</h2><div><details class="soru"><summary>Fiyat hesaplayıcıdaki rakamlar kesin mi?<span class="arti" aria-hidden="true"></span></summary><p>Hayır, tahmini aralıklardır. Kesin teklif, 15 dakikalık ücretsiz ön görüşmede ihtiyacınızı netleştirdikten sonra yazılı olarak verilir. Hesaplayıcı, bütçenizin hangi aralıkta olacağını önceden görmeniz için var.</p></details><details class="soru"><summary>Ne kadar sürede dönüş yapıyorsunuz?<span class="arti" aria-hidden="true"></span></summary><p>Mesai saatlerinde gelen taleplere 24 saat içinde dönüyoruz. Acil konular için WhatsApp veya telefonla doğrudan ulaşabilirsiniz.</p></details><details class="soru"><summary>Uzun süreli sözleşme şartı var mı?<span class="arti" aria-hidden="true"></span></summary><p>Aylık hizmetlerde ilk dönem için 3 ay öneriyoruz, çünkü sağlıklı test ve optimizasyon bu süreyi ister. Sonrasında aylık devam edebilirsiniz.</p></details><details class="soru"><summary>Reklam hesapları ve veriler kime ait?<span class="arti" aria-hidden="true"></span></summary><p>Size. Reklam hesapları, analitik ve sosyal medya hesapları sizin adınıza açılır; biz yalnızca yetkili kullanıcı olarak çalışırız.</p></details><details class="soru"><summary>Reklam bütçesi sizin ücretinize dahil mi?<span class="arti" aria-hidden="true"></span></summary><p>Hayır. Reklam bütçesi doğrudan sizin kartınızdan Meta, Google veya TikTok’a ödenir. Bizim ücretimiz yönetim ve üretim içindir; böylece harcamanın tamamını siz görürsünüz.</p></details><details class="soru"><summary>Sadece tek bir hizmet alabilir miyim?<span class="arti" aria-hidden="true"></span></summary><p>Evet. Üç ve üzeri hizmet aldığınızda %10 paket avantajı uygulanır.</p></details></div>
+</div></section>
+
+<section class="bant kuyu" id="randevu" aria-labelledby="ran-h"><div class="sar"><div class="randevu">
+  <div class="ran-y"><h2 id="ran-h">Ücretsiz 15 dakikalık strateji görüşmesi</h2>
+  <p class="alt">Size uyan saati takvimden seçin. Hedefinizi konuşalım, satışı nerede kaybettiğinize birlikte bakalım.</p>
+  <ul class="guven"><li><svg class="hs" aria-hidden="true"><use href="#h-konum"/></svg>İzmir merkezli ajans</li><li><svg class="hs" aria-hidden="true"><use href="#h-kahve"/></svg>Google Meet veya ofiste kahve</li></ul>
+  <p class="ran-a">Takvim açılmadıysa <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ30nZPUiVqs8BmDim7G07gXHs6ilGE8QU4ceiVO-KVkxsAoj5EFu1qSgkIARklWjKGrcijJbv33?gv=true" target="_blank" rel="noopener">yeni sekmede açın</a>.</p></div>
+  <!-- Google Calendar Appointment Scheduling begin -->
+  <div class="ran-t"><div class="ran-o" id="ran-o"><svg class="hs" aria-hidden="true"><use href="#h-takvim"/></svg><p><b>Uygun saatleri görün</b>Takvim Google’dan yüklenir ve Google çerezleri kullanır.</p><button type="button" class="btn btn-ana" id="takvim-ac">Takvimi göster</button></div><iframe data-src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ30nZPUiVqs8BmDim7G07gXHs6ilGE8QU4ceiVO-KVkxsAoj5EFu1qSgkIARklWjKGrcijJbv33?gv=true" title="Etucho görüşme takvimi" loading="lazy" style="border: 0" width="100%" height="600" frameborder="0" hidden></iframe></div>
+  <!-- end Google Calendar Appointment Scheduling -->
+</div></div></section>
+
+<section class="bant" id="iletisim" aria-labelledby="son-h"><div class="sar son">
+  <div class="son-y"><h2 id="son-h">Hava nasıl olursa olsun, ilk adım 15 dakika.</h2>
+  <p class="alt">Ücretsiz ön görüşmede hedefinizi dinleriz. Size uygun değilsek bunu da söyleriz.</p>
+  <ul class="son-i"><li><a href="tel:+905318313784">0531 831 37 84</a></li><li><a href="https://wa.me/905318313784?text=Merhaba%20Etucho%2C%20%C3%BCcretsiz%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20istiyorum." rel="noopener">WhatsApp’tan yazın</a></li><li><a href="mailto:eren@etucho.com">eren@etucho.com</a></li></ul>
+  <p class="son-s">Hafta içi 09.00 ile 17.00 arası, İzmir.</p></div>
+  <form class="form" data-lead="iletisim" novalidate aria-label="Ön görüşme isteği">
+    <div class="row2"><div class="field"><label for="i_ad">Ad soyad</label><input id="i_ad" name="full_name" autocomplete="name" maxlength="200" required><div class="err" data-err="full_name" aria-live="polite"></div></div><div class="field"><label for="i_firma">Firma (isteğe bağlı)</label><input id="i_firma" name="company" autocomplete="organization" maxlength="200"><div class="err" data-err="company" aria-live="polite"></div></div></div>
+    <div class="row2"><div class="field"><label for="i_eposta">E-posta</label><input id="i_eposta" name="email" type="email" autocomplete="email" inputmode="email" required><div class="err" data-err="email" aria-live="polite"></div></div><div class="field"><label for="i_tel">Telefon</label><input id="i_tel" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><div class="err" data-err="phone" aria-live="polite"></div></div></div>
+    <div class="field"><label for="i_mesaj">Kısaca ne arıyorsunuz?</label><textarea id="i_mesaj" name="message" rows="3" maxlength="2000"></textarea></div>
+    <div class="hp" aria-hidden="true"><label for="i_url">Bu alanı boş bırakın</label><input id="i_url" name="website_url" tabindex="-1" autocomplete="off"></div>
+    <div><label class="consent" for="i_kvkk"><input type="checkbox" id="i_kvkk" name="kvkk" required><span><a href="kvkk/">KVKK aydınlatma metnini</a> okudum; talebim için benimle iletişime geçilmesini kabul ediyorum.</span></label><div class="err" data-err="kvkk" aria-live="polite"></div></div>
+    <div class="err form-err" role="alert"></div>
+    <button class="btn btn-ana" type="submit"><span data-gonder>Ön görüşme isteyin</span></button>
+  </form>
+</div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Etucho</span><span>etucho.com</span></div></footer>
+
+<footer class="alt-bilgi"><div class="sar"><p>© 2027 Etucho, İzmir</p><nav aria-label="Alt menü"><a href="#hizmetler">Hizmetler</a><a href="#hesapla">Fiyat hesapla</a><a href="#randevu">Görüşme ayarla</a><a href="kvkk/">KVKK aydınlatma metni</a><button type="button" data-cerez-ac>Çerez tercihleri</button></nav></div></footer>
+
+<div class="mobil-cta" id="mobil-cta"><a class="btn btn-ana" href="#hesapla">Bütçemi hesapla</a></div>
+<aside class="cikis" id="cikis" role="dialog" aria-modal="false" aria-labelledby="cikis-m" hidden><button type="button" class="kapat" aria-label="Teklifi kapat"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button>
+  <p id="cikis-m">Gitmeden önce markanız için 15 dakikalık ücretsiz dijital ön analiz veya strateji görüşmesi planlamak ister misiniz?</p>
+  <div class="cikis-d"><a class="btn btn-ana btn-sm" href="#randevu">Saat seçin</a><a class="btn btn-cizgi btn-sm" href="https://wa.me/905318313784?text=Merhaba%20Etucho%2C%20%C3%BCcretsiz%20%C3%B6n%20analiz%20i%C3%A7in%20yaz%C4%B1yorum." target="_blank" rel="noopener">WhatsApp’tan yazın</a></div></aside>
+<aside class="aktivite" id="aktivite" aria-label="Son çalışmalar" hidden><p><span id="ak-metin"></span><small id="ak-alt"></small></p><button type="button" class="kapat" id="ak-kapat" aria-label="Bildirimleri kapat"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></svg></button></aside>
+<a class="wa" href="https://wa.me/905318313784?text=Merhaba,%20Etucho%20hakkında%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp’tan bilgi alın (yeni sekmede açılır)"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+
+<script src="assets/js/cerez.js" defer></script>
+<script src="assets/js/fiyatlar.js" defer></script>
+<script src="assets/js/hava.js" defer></script>
+<script src="assets/js/sahne.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/hesap.js" defer></script>
+<script src="assets/js/referanslar.js" defer></script>
+<script src="assets/js/bildirim.js" defer></script>
 </body>
 </html>

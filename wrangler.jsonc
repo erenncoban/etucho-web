@@ -1,0 +1,15 @@
+{
+  // Yalnızca /api/leads köprüsü. Site GitHub Pages'te kalır, ek alan adı ayarı gerekmez.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "etucho-api",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "vars": {
+    "CHOBI_API_BASE_URL": "https://chobiflow.chobidigital.tr",
+    "ALLOWED_ORIGINS": "https://etucho.com,https://www.etucho.com"
+  },
+  "ratelimits": [{ "name": "LEAD_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }]
+  // CHOBI_API_KEY buraya YAZILMAZ: npx wrangler secret put CHOBI_API_KEY
+  // İşlem kaydı için: npx wrangler kv namespace create LEAD_KAYIT, çıkan satırı "kv_namespaces" olarak ekleyin.
+}

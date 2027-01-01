@@ -1,0 +1,31 @@
+{
+  "_nasil": "durum: aktif, tamam, partner ya da yakinda. hizmet ve logo isteğe bağlı; logo yoksa marka adı yazıyla görünür. Ayrıntı: HANDOFF.md, 'Referanslar'.",
+  "kayitlar": [
+    {"ad": "Küçük Mucizeler Çocuk Akademisi", "durum": "aktif", "hizmet": "Marka yönetimi, dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/kucuk-mucizeler.webp", "en": 50, "boy": 46}},
+    {"ad": "Büşra Triko Ltd. Şti.", "durum": "aktif", "hizmet": "Dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/busra-triko.webp", "en": 136, "boy": 25}},
+    {"ad": "Venus Akademie", "durum": "aktif", "hizmet": "Marka yönetimi, dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/venus-akademie.webp", "en": 100, "boy": 36}},
+    {"ad": "Emin Optik", "durum": "aktif", "hizmet": "E-ticaret site yönetimi, dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/emin-optik.webp", "en": 136, "boy": 25}},
+    {"ad": "Ozzan Jewellery", "durum": "aktif", "hizmet": "E-ticaret site yönetimi, dijital pazarlama ve web tasarım"},
+    {"ad": "Rekon Mimarlık", "durum": "aktif", "hizmet": "Prodüksiyon ve basılı işler", "logo": {"dosya": "assets/img/referans/rekon-mimarlik.webp", "en": 80, "boy": 45}},
+    {"ad": "İzmir Büyükşehir Belediyesi", "durum": "tamam", "logo": {"dosya": "assets/img/referans/izmir-buyuksehir.webp", "en": 41, "boy": 46}},
+    {"ad": "Dokuz Eylül Üniversitesi", "durum": "tamam", "logo": {"dosya": "assets/img/referans/dokuz-eylul.webp", "en": 116, "boy": 31}},
+    {"ad": "Özgörkey Group", "durum": "tamam", "logo": {"dosya": "assets/img/referans/ozgorkey.webp", "en": 113, "boy": 32}},
+    {"ad": "Kara Kuvvetleri Komutanlığı 2. Ordu", "durum": "tamam", "hizmet": "Tek seferlik proje"},
+    {"ad": "Genx Kongre", "durum": "tamam", "logo": {"dosya": "assets/img/referans/genx.webp", "en": 124, "boy": 29}},
+    {"ad": "Promotrop", "durum": "tamam"},
+    {"ad": "Ülker", "durum": "tamam"},
+    {"ad": "Kaplan Yuvası Anaokulu", "durum": "tamam", "hizmet": "Web tasarım", "logo": {"dosya": "assets/img/referans/kaplan-yuvasi.webp", "en": 89, "boy": 40}},
+    {"ad": "Habitat Derneği", "durum": "tamam", "logo": {"dosya": "assets/img/referans/habitat.webp", "en": 134, "boy": 27}},
+    {"ad": "Esas Holding", "durum": "tamam", "logo": {"dosya": "assets/img/referans/esas.webp", "en": 102, "boy": 35}},
+    {"ad": "Anadolu Efes", "durum": "tamam"},
+    {"ad": "Finar Kurumsal", "durum": "partner", "logo": {"dosya": "assets/img/referans/finar.webp", "en": 97, "boy": 37}},
+    {"ad": "Southwind Airlines", "durum": "partner", "logo": {"dosya": "assets/img/referans/southwind.webp", "en": 103, "boy": 35}},
+    {"ad": "Yorglass", "durum": "partner", "logo": {"dosya": "assets/img/referans/yorglass.webp", "en": 136, "boy": 24}},
+    {"ad": "Kardiyovasküler Akademi Derneği", "durum": "partner", "logo": {"dosya": "assets/img/referans/kardiyovaskuler.webp", "en": 110, "boy": 33}},
+    {"ad": "Diyabet Hemşireliği Derneği", "durum": "partner", "logo": {"dosya": "assets/img/referans/diyabet-hemsireligi.webp", "en": 47, "boy": 46}},
+    {"ad": "Türk Hipertansiyon ve Böbrek Hastalıkları Derneği", "durum": "partner", "logo": {"dosya": "assets/img/referans/hipertansiyon.webp", "en": 46, "boy": 46}},
+    {"ad": "Bamboo Hotel & Resort", "durum": "yakinda"},
+    {"ad": "Dalyan Boutique Hotel & Resort", "durum": "yakinda"},
+    {"ad": "Aya Table Wear", "durum": "yakinda", "logo": {"dosya": "assets/img/referans/aya.webp", "en": 89, "boy": 41}}
+  ]
+}
