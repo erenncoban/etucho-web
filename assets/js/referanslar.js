@@ -1,7 +1,8 @@
 /* Referanslar. Veri: assets/data/referanslar.json. Logosu olmayan markanın adı yazıyla görünür. */
 {
   const bolum = document.getElementById("isler"), liste = document.getElementById("is-liste"), suzgec = document.getElementById("is-suzgec"), sayi = document.getElementById("is-sayi");
-  const DURUM = { aktif: "Aktif müşteriler", tamam: "Tamamlanan işler", partner: "Partner ajanslarla", yakinda: "Yakında başlıyor" };
+  const DURUM = { aktif: "Aktif müşteriler", partner: "Partner ajansıyız", tamam: "Tamamlanan işler", yakinda: "Yakında başlıyor" };
+  const NOT = { partner: "İhtiyaç doğdukça birlikte çalıştığımız, ajans olarak yalnızca bizi tercih eden kurumlar." };
   const el = (etiket, sinif, metin) => { const e = document.createElement(etiket); if (sinif) e.className = sinif; if (metin) e.textContent = metin; return e; };
   const gizle = () => { bolum.hidden = true; document.querySelectorAll('a[href="#isler"]').forEach(a => (a.hidden = true)); };
 
@@ -14,7 +15,7 @@
   function kur(veri) {
     const hepsi = (veri.kayitlar || []).filter(k => k.ad && DURUM[k.durum]); if (!hepsi.length) return gizle();
     const gruplar = Object.keys(DURUM).map(d => ({ d, k: hepsi.filter(x => x.durum === d) })).filter(g => g.k.length).map(({ d, k }) => {
-      const e = el("section", "ref-g d-" + d), h = el("h3", "", DURUM[d]), u = el("ul"); h.id = "ref-" + d; e.setAttribute("aria-labelledby", h.id); e.dataset.d = d; u.append(...k.map(marka)); e.append(h, u); return { d, e, n: k.length };
+      const e = el("section", "ref-g d-" + d), h = el("h3", "", DURUM[d]), u = el("ul"); h.id = "ref-" + d; e.setAttribute("aria-labelledby", h.id); e.dataset.d = d; u.append(...k.map(marka)); e.append(h); if (NOT[d]) e.append(el("p", "ref-not", NOT[d])); e.append(u); return { d, e, n: k.length };
     });
     liste.replaceChildren(...gruplar.map(g => g.e)); let secili = "";
     suzgec.replaceChildren(...[{ d: "", n: hepsi.length }, ...gruplar].map(({ d, n }) => { const b = el("button", "", DURUM[d] || "Tümü"); b.type = "button"; b.dataset.d = d; b.append(el("span", "", String(n))); return b; }));

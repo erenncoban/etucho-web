@@ -5,7 +5,7 @@
     {"ad": "Büşra Triko Ltd. Şti.", "durum": "aktif", "hizmet": "Dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/busra-triko.webp", "en": 136, "boy": 25}},
     {"ad": "Venus Akademie", "durum": "aktif", "hizmet": "Marka yönetimi, dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/venus-akademie.webp", "en": 100, "boy": 36}},
     {"ad": "Emin Optik", "durum": "aktif", "hizmet": "E-ticaret site yönetimi, dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/emin-optik.webp", "en": 136, "boy": 25}},
-    {"ad": "Ozzan Jewellery", "durum": "aktif", "hizmet": "E-ticaret site yönetimi, dijital pazarlama ve web tasarım"},
+    {"ad": "Ozzan Jewellery", "durum": "aktif", "hizmet": "E-ticaret site yönetimi, dijital pazarlama ve web tasarım", "logo": {"dosya": "assets/img/referans/ozzan.webp", "en": 117, "boy": 31}},
     {"ad": "Rekon Mimarlık", "durum": "aktif", "hizmet": "Prodüksiyon ve basılı işler", "logo": {"dosya": "assets/img/referans/rekon-mimarlik.webp", "en": 80, "boy": 45}},
     {"ad": "İzmir Büyükşehir Belediyesi", "durum": "tamam", "logo": {"dosya": "assets/img/referans/izmir-buyuksehir.webp", "en": 41, "boy": 46}},
     {"ad": "Dokuz Eylül Üniversitesi", "durum": "tamam", "logo": {"dosya": "assets/img/referans/dokuz-eylul.webp", "en": 116, "boy": 31}},

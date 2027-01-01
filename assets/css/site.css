@@ -126,7 +126,7 @@ h1{font-size:var(--t-dev);line-height:1;letter-spacing:-.025em;max-width:6em}
 .suzgec button span{font-weight:450;font-size:.875rem;color:var(--soluk)}
 .suzgec button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--vurgu);transform:scaleX(0);transition:transform .26s var(--cik)}
 .suzgec button:hover{color:var(--metin)}.suzgec button[aria-pressed=true]{color:var(--metin)}.suzgec button[aria-pressed=true]::after{transform:none}.suzgec button:focus-visible{outline-offset:-4px;border-radius:var(--r1)}
-.ref-g{margin-top:40px}.ref-g h3{font-size:1.1875rem}
+.ref-g{margin-top:40px}.ref-g h3{font-size:1.1875rem}.ref-not{margin-top:6px;color:var(--soluk)}
 .ref-g ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}.ref-g.d-aktif ul{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ref{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 12px 16px;background:var(--levha);border-radius:var(--r2);text-align:center}
 .ref-l{display:grid;place-items:center;height:46px;margin-bottom:12px}.ref-l img{max-width:100%;height:auto}

@@ -98,11 +98,11 @@ Kayıtlar ajansın verdiği gerçek marka listesidir (2 Ocak 2027). Yeni marka e
 { "ad": "Marka adı", "durum": "aktif", "hizmet": "Web tasarım", "logo": { "dosya": "assets/img/referans/marka.webp", "en": 120, "boy": 30 } }
 ```
 
-- `durum`: `aktif`, `tamam`, `partner` (partner ajans aracılığıyla) ya da `yakinda`. Sekmeler ve sayılar kendiliğinden güncellenir.
+- `durum`: `aktif`, `tamam`, `partner` (aylık sözleşme yok; kurum ihtiyaç doğdukça yalnızca Etucho ile çalışır) ya da `yakinda`. Sekmeler ve sayılar kendiliğinden güncellenir.
 - `hizmet` ve `logo` isteğe bağlıdır. Logo yoksa marka adı yazıyla görünür.
 - Logo saydam zeminli ve kenarları kırpılmış olsun. Ekranda en çok 136 x 46 px görünür; dosyayı üç kat büyük kaydedin.
-- Logolar markaların kendi sitelerinden alındı (Southwind: Wikipedia). Beyaz olan dördü (İzmir Büyükşehir, Dokuz Eylül, Özgörkey, Genx) açık zeminde görünsün diye koyuya çevrildi.
-- Logosu eksik olanlar: Ozzan Jewellery, Kara Kuvvetleri 2. Ordu, Promotrop, Ülker, Anadolu Efes, Bamboo Hotel, Dalyan Boutique Hotel.
+- Logolar markaların kendi sitelerinden alındı (Southwind: Wikipedia, Ozzan: müşteri dosyası). Beyaz olan dördü (İzmir Büyükşehir, Dokuz Eylül, Özgörkey, Genx) açık zeminde görünsün diye koyuya çevrildi.
+- Logosu eksik olanlar: Kara Kuvvetleri 2. Ordu, Promotrop, Ülker, Anadolu Efes, Bamboo Hotel, Dalyan Boutique Hotel.
 - Sonuç ya da sayı yazacaksanız rapora dayandırın ve müşterinin yazılı onayını saklayın.
 
 ### Diğerleri
@@ -228,6 +228,6 @@ Kesintide kaybolan talep olmaması için ziyaretçi her başarısız gönderimde
 - "Biz kimiz" bölümündeki taahhütler: tek sayfalık aylık rapor, her ay tek ana öncelik, kimlerle çalışmadığınız.
 - KVKK metni bir hukukçuya okutulmadı. Cloudflare üzerinden yurt dışına aktarım ihtimali metne eklendi.
 - Google Takvim randevu sayfası 60 dakikalık; sitede görüşme 15 dakika yazıyor. Takvimde süreyi 15 dakika yapın.
-- Referans logolarının kullanım izni: özellikle Kara Kuvvetleri, İzmir Büyükşehir Belediyesi, Dokuz Eylül Üniversitesi, dernekler, partner ajans işleri ve Anadolu Efes.
+- Referans logolarının kullanım izni: özellikle Kara Kuvvetleri, İzmir Büyükşehir Belediyesi, Dokuz Eylül Üniversitesi, dernekler ve Anadolu Efes.
 - Gerçek bir telefonda hız ölçülmedi.
 - Köprü gerçek Chobi Flow'a karşı çalıştırılmadı; bölüm 4'teki B adımı sizde.
