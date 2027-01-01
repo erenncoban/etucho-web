@@ -1,15 +1,16 @@
 # etucho.com
 
-Etucho'nun tek sayfalık sitesi. Açılış sahnesi İzmir'in havasını izler: yağmur, fırtına, kar, sis, bulut, açık hava; gece ve gündüz. Derleme adımı yok, dosyalar olduğu gibi yayınlanır (GitHub Pages, alan adı `CNAME`).
+Etucho'nun tek sayfalık sitesi. Açılış sahnesi İzmir'in havasını izler: yağmur, fırtına, kar, sis, bulut, açık hava; gece ve gündüz. Paket derlemesi yok, dosyalar olduğu gibi yayınlanır (GitHub Pages, alan adı `CNAME`).
 
 | Dosya | Görev |
 |---|---|
 | `index.html` | Bütün metinler ve bölümler |
 | `assets/css/site.css` | Görünüm. Hava ve gece renkleri en üstteki değişkenlerde |
-| `assets/js/hava.js` | İzmir havası (MET Norway, CC BY 4.0, anahtar gerekmez), önbellek, gündüz/gece hesabı |
+| `assets/js/hava.js` | İzmir havası (Open-Meteo, yedek MET Norway; kullanım koşulu için HANDOFF.md), önbellek, gündüz/gece hesabı |
 | `assets/js/sahne.js` | Gökyüzü, yıldırım, yağmur, kar, ses |
 | `assets/js/site.js` | Menü, teşhis, hesap cümlesi, talep formları |
 | `assets/js/referanslar.js`, `assets/data/referanslar.json` | Referanslar |
+| `scripts/meta.ts` | Sayfa başlıkları ve paylaşım etiketleri; `npm run build` HTML'e yazar |
 | `assets/js/hesap.js` | Fiyat hesaplayıcı |
 | `assets/js/fiyatlar.js`, `assets/data/pricing.json` | Fiyatlar. İkisini birlikte değiştirin; hizmet listesindeki "başlar" fiyatları `index.html` içindedir |
 

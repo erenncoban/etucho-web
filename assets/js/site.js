@@ -17,17 +17,29 @@
   hd.addEventListener("click", () => { menuAc(false); panelAc(hp.hidden); });
   document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!hp.hidden) { panelAc(false); hd.focus(); } if (ust.classList.contains("menu-acik")) { menuAc(false); md.focus(); } });
   document.addEventListener("pointerdown", e => { if (!hp.hidden && !hp.contains(e.target) && !hd.contains(e.target)) panelAc(false); });
-  const NOT = { acik: "İzmir’de hava açık.", parcali: "İzmir parçalı bulutlu.", bulutlu: "İzmir bulutlu. Yağmur başlarsa burada da başlar.", sis: "İzmir sisli. Körfez zor seçiliyor.", yagmur: "İzmir’de yağmur var, bu başlık da ıslanıyor.", firtina: "İzmir’de gök gürültülü yağış var.", kar: "İzmir’e kar yağıyor, başlığın üstü de tutuyor." };
+  /* ana düğmenin üstündeki davet: kötü havada online, güzel havada kahve */
+  const SICAK = 30;
+  const DAVET = {
+    yagmur: ["online", "Islanmayın, online tanışalım."], firtina: ["online", "Bu havada yola çıkmayın, online tanışalım."], kar: ["online", "Yollar karlı, online tanışalım."],
+    sicak: ["online", "Bu sıcakta yola çıkmayın, online tanışalım."], acik: ["kahve", "Hava güzel, bir kahve içip tanışalım."], parcali: ["kahve", "Tam kahve havası, gelin tanışalım."],
+    bulutlu: ["kahve", "Tam kahve havası, gelin tanışalım."], sis: ["kahve", "Sis dağılana kadar bir kahve içelim."], yok: ["kahve", "Kahve eşliğinde ya da online, 30 dakikada tanışalım."]
+  };
+  function davetYaz(d, derece) {
+    const canli = d.kaynak === "canli", kuru = ["acik", "parcali", "bulutlu"].includes(d.tur), sicak = canli && kuru && d.derece >= SICAK;
+    const k = sicak ? "sicak" : canli || d.kaynak === "secim" ? d.tur : "yok", [tip, soz] = DAVET[k];
+    $("#mesaj").dataset.davet = k; $("#ms-simge").setAttribute("href", "#h-" + (k === "yok" ? "kahve" : k));
+    $("#ms-derece").textContent = derece; $("#ms-ad").textContent = sicak ? "İzmir şimdi çok sıcak" : canli ? `İzmir şimdi ${d.ad}` : k === "yok" ? "İzmir’den merhaba" : `${d.baslik} görünümü seçili`;
+    $("#ms-soz").textContent = soz; $("#ms-tip").setAttribute("href", "#h-" + tip);
+  }
   function havaYaz(d) {
     const canli = d.kaynak === "canli", sec = d.kaynak === "secim", derece = canli ? `${Math.round(d.derece)}°` : "";
     kok.dataset.hava = d.tur; kok.dataset.zaman = d.gunduz < .5 ? "gece" : "gunduz";
-    ["#hava-simge", "#gs-simge"].forEach(s => $(s).setAttribute("href", "#h-" + d.tur));
-    $("#gs-derece").textContent = derece; $("#gs-ad").textContent = canli ? `İzmir şimdi ${d.ad}` : sec ? `${d.baslik} görünümü seçili` : "İzmir";
+    $("#hava-simge").setAttribute("href", "#h-" + d.tur); davetYaz(d, derece);
     $("#hava-kisa").textContent = canli ? `İzmir ${derece}` : sec ? d.baslik : "İzmir";
     hd.setAttribute("aria-label", canli ? `İzmir şimdi ${derece}, ${d.ad}. Hava ayarları` : sec ? `${d.baslik} görünümü seçili. Hava ayarları` : "Hava ayarları");
     $("#hava-uzun").textContent = canli ? `İzmir şimdi ${derece}, ${d.ad}` : sec ? `${d.baslik} görünümündesiniz` : d.kaynak === "yok" ? "İzmir’in hava durumu alınamadı" : "İzmir’in hava durumu yükleniyor";
     $("#hava-alt").textContent = canli ? `Rüzgâr saatte ${Math.round(d.ruzgar)} km. Sayfanın gökyüzü bu veriye göre değişir.` : sec ? "Bu, seçtiğiniz bir örnek. İzmir’in şu anki havası değil." : d.kaynak === "yok" ? "Veri gelene kadar bulutlu gökyüzü gösteriliyor. Yarım saatte bir yeniden denenir." : "";
-    $("#hava-not").textContent = canli ? NOT[d.tur] : sec ? "Bu alan normalde İzmir’in şu anki havasını gösterir." : d.kaynak === "yok" ? "Hava durumu alınamadı." : "Hava durumu yükleniyor.";
+    const met = d.veren === "metno", veri = $("#hava-veri"); veri.textContent = met ? "MET Norway" : "Open-Meteo"; veri.href = met ? "https://api.met.no/" : "https://open-meteo.com/";
     $("#canli").hidden = !(sec && window.EtuchoHava.canliVar);
     $$("input[name=hv]").forEach(i => (i.checked = i.value === d.tur));
     const z = window.EtuchoHava.secili; $$("input[name=zm]").forEach(i => (i.checked = i.value === (z ? z.zaman : "simdi")));
@@ -41,7 +53,7 @@
   document.addEventListener("sahne-ayar", dugmeler); dugmeler();
 
   /* mobil eylem çubuğu: açılış bittikten sonra görünür, formların üstünü örtmez */
-  const acilis = $("#acilis"), hes = $("#hesapla"), son = $("#iletisim"), mc = $("#mobil-cta");
+  const acilis = $("#acilis"), hes = $("#hesapla"), son = $("#randevu"), mc = $("#mobil-cta");
   let bekle = 0;
   function kaydir() {
     bekle = 0; ust.classList.toggle("kati", scrollY > 24); const a = acilis.getBoundingClientRect(), h = hes.getBoundingClientRect(), s = son.getBoundingClientRect(), v = innerHeight;
@@ -127,6 +139,9 @@
     return !first;
   }
 
+  /* Form doldurma süresi: ilk dokunuştan göndermeye kadar. İnsan için görünmez, aynı eşik api/leads.ts içinde de denetlenir. */
+  const EN_AZ_MS = 2000, basla = new WeakMap(), gecen = form => (basla.has(form) ? Math.round(performance.now() - basla.get(form)) : 0);
+
   /* api/leads.ts içindeki FormGirdisi ile aynı alanlar. Chobi Flow gövdesini sunucu kurar. */
   function buildPayload(form) {
     const f = form.elements, val = n => (f[n] && f[n].value ? f[n].value.trim() : "");
@@ -137,7 +152,7 @@
       services: calc ? calc.services.map(s => ({ id: s.id, detay: Object.values(s.selections).map(x => x.label).filter(x => x && x !== "Hayır" && x !== "Seçilmedi").join(", ") })) : [],
       tek_sefer: calc && cift(calc.totals.one_time), aylik: calc && cift(calc.totals.monthly),
       start: val("start"), channel: val("channel"), message: val("message").slice(0, 2000),
-      tracking: getTrack(), page: location.origin + location.pathname, kvkk: !!(f.kvkk && f.kvkk.checked), website_url: val("website_url")
+      tracking: getTrack(), page: location.origin + location.pathname, kvkk: !!(f.kvkk && f.kvkk.checked), website_url: val("website_url"), sure_ms: gecen(form)
     };
   }
   const HIZMET = Object.fromEntries(((window.ETUCHO_PRICING || {}).services || []).map(s => [s.id, s.name]));
@@ -170,11 +185,13 @@
 
   $$("form[data-lead]").forEach(form => {
     let onceki = null;
+    ["focusin", "input"].forEach(t => form.addEventListener(t, () => { if (!basla.has(form)) basla.set(form, performance.now()); }));
     form.addEventListener("submit", async e => {
       e.preventDefault(); if (!validate(form)) return;
-      const p = buildPayload(form), iz = JSON.stringify({ ...p, ref: "" });
-      if (onceki && onceki.iz === iz) p.ref = onceki.p.ref; else onceki = { iz, p, key: yeniAnahtar() };
-      if (!CONFIG.leadEndpoint) { if (p.website_url) return; window.open(waText(p), "_blank", "noopener"); done(form, p, true); return; }
+      if (gecen(form) < EN_AZ_MS) { form.querySelector(".form-err").textContent = "Form çok hızlı gönderildi. Bilgilerinize göz atıp yeniden gönderin."; return; }
+      let p = buildPayload(form); const iz = JSON.stringify({ ...p, ref: "", sure_ms: 0 });
+      if (onceki && onceki.iz === iz) p = onceki.p; else onceki = { iz, p, key: yeniAnahtar() };
+      if (!CONFIG.leadEndpoint) { if (p.website_url) return; form.querySelector(".form-err").textContent = ""; window.open(waText(p), "_blank", "noopener"); done(form, p, true); return; }
       const b = form.querySelector("[type=submit]"), t = b.textContent, kutu = form.querySelector(".form-err"); b.disabled = true; b.textContent = "Gönderiliyor…"; kutu.textContent = "";
       const uzun = setTimeout(() => (b.textContent = "Hâlâ deniyoruz…"), 6000);
       let yanit = null, j = null;

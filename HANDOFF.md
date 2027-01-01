@@ -65,14 +65,17 @@ Tek aile: Mona Sans (OFL, `assets/fonts/LISANS-MonaSans.txt`). Başlıklar geni�
 |---|---|
 | 1120 px altı | Menü düğmeye iner, referanslar iki sütun, sekmeler yana kayar |
 | 900 px altı | Bölümler tek sütun, fiyat kartı formun altına iner, alt eylem çubuğu çıkar, ilk 4 referans görünür |
-| 600 px altı | Bütün kartlar tek sütun, hava göstergesi tam genişlik |
+| 600 px altı | Bütün kartlar tek sütun, hava daveti tam genişlik |
 
 ### Bileşenler
 
 | Bileşen | Yer | Durumlar ve davranış |
 |---|---|---|
 | Düğme `.btn` | `-ana`, `-cizgi`, `-cam`, `-acik`, `-ghost`, `-sm` | Üzerine gelme, odak, basılı, pasif, gönderiliyor |
-| Açılış `#acilis` | `sahne.js`, `hava.js` | 7 hava, gündüz/gece. Veri yoksa bulutlu. WebGL yoksa düz gökyüzü. Yıldırım 12–24 saniyede bir. `.gosterge` anlık dereceyi ve havayı yazar. Ses ancak ziyaretçi açarsa |
+| Açılış `#acilis` | `sahne.js`, `hava.js` | 7 hava, gündüz/gece. Veri yoksa bulutlu. WebGL yoksa düz gökyüzü. Yıldırım 12–24 saniyede bir. Ses ancak ziyaretçi açarsa |
+| Hava daveti `#mesaj` | `site.js` `DAVET`, `SICAK` | Ana düğmenin üstünde. Yağmur, fırtına, kar ve 30 derece üstünde online görüşmeye, diğer havalarda kahveye çağırır. Veri yoksa "Kahve eşliğinde ya da online, 30 dakikada tanışalım." |
+| WhatsApp düğmesi `.wa` | Üç sayfanın sonunda | Sağ altta sabit, `0531 831 37 84`. 900 px altında alt eylem çubuğunun sağında durur |
+| Randevu kartı `#randevu` | `index.html` | Google Takvim iframe'i, yaklaşınca yüklenir. Açılmazsa yeni sekme bağlantısı |
 | Teşhis | `data-cevap`, `data-sec` | Seçilen cümle hesaplayıcıda hizmeti işaretler |
 | Hizmet kartı `.hizmet` | `site.js` | Tıklanınca satırı kaplar ve içeriği açar; aynı anda tek kart açık kalır |
 | Referanslar `#isler` | `referanslar.js` | Hizmet ve sektör süzgeci, boş sonuç iletisi, veri yoksa bölüm ve menü bağlantısı gizlenir |
@@ -112,6 +115,14 @@ Dosyadaki dokuz kayıt **uydurma örnektir**. `"ornek": true` olan kayıtlar `et
 
 Metinler `index.html` içindedir. Fiyatlar `assets/js/fiyatlar.js` ve `assets/data/pricing.json` dosyalarında birlikte değişir; "başlar" fiyatları `index.html` hizmet satırlarındadır. Belirli bir havayı görmek için adrese `?hava=firtina-gece` ekleyin.
 
+### Paylaşım etiketleri (`scripts/meta.ts`)
+
+Her sayfanın başlığı, açıklaması, canonical adresi ve `og:` / `twitter:` etiketleri bu dosyadaki listeden gelir. WhatsApp ve sosyal ağ botları JavaScript çalıştırmadığı için etiketler HTML'e yazılır. Listeyi değiştirince `npm run build` çalıştırın; HTML içindeki `<!-- meta -->` bloğunu elle düzenlemeyin. Görseller 1200x630 JPG ve 300 KB altında olmalı. Yayından sonra eski önizleme görünürse [Facebook Paylaşım Hata Ayıklayıcı](https://developers.facebook.com/tools/debug/) ile yenileyin.
+
+### Hava kaynağı (`assets/js/hava.js`)
+
+Önce Open-Meteo, yanıt vermezse MET Norway sorulur. **Open-Meteo'nun ücretsiz adresi [kullanım koşullarına](https://open-meteo.com/en/terms) göre yalnızca ticari olmayan kullanım içindir** (1 Ocak 2027'de bakıldı). Yayından önce ya ücretli plana geçin ya da dosyadaki `SIRA` listesinden `"openmeteo"` değerini silin; site MET Norway ile aynı şekilde çalışır. Silerseniz `index.html` hava panelindeki ve `kvkk/index.html` içindeki kaynak adını da değiştirin.
+
 ## 4. Chobi Flow köprüsü
 
 | Dosya | Görev |
@@ -145,6 +156,10 @@ Metinler `index.html` içindedir. Fiyatlar `assets/js/fiyatlar.js` ve `assets/da
 
 OpenAPI belgesi `notes` için `null` kabul etmiyor. Formdan gelen her talepte talep numarası olduğu için alan hiç boş kalmaz.
 
+### Spam koruması
+
+İki formda da görünmez `website_url` alanı (honeypot) ve doldurma süresi denetimi vardır. Süre forma ilk dokunuştan göndermeye kadar ölçülür. 2 saniyeden kısaysa tarayıcı göndermez ve yeniden denemesini söyler; yazılanlar durur. Sunucu iki kuralı ayrıca denetler: takılan isteğe `202` döner, Chobi Flow'a gitmez, loga yalnızca `honeypot` ya da `too_fast` yazılır. Eşik `site.js` ve `api/leads.ts` içindeki `EN_AZ_MS` değeridir.
+
 ### Hata davranışı
 
 | Chobi Flow yanıtı | Köprü |
@@ -160,7 +175,8 @@ Ziyaretçi aynı içeriği yeniden gönderirse tarayıcı da aynı `Idempotency-
 
 **A. Kayıt açmadan (bilgisayarınızda):**
 ```
-npm test          # 12 test, yerel sahte Chobi Flow ile
+npm run build     # paylaşım etiketlerini yazar, 17 testi çalıştırır
+npm test          # yalnızca testler, yerel sahte Chobi Flow ile
 npm run dev       # http://localhost:8130, formlar sahte Chobi Flow'a gider
 ```
 
@@ -201,5 +217,8 @@ Kesintide kaybolan talep olmaması için ziyaretçi her başarısız gönderimde
 
 - "Biz kimiz" bölümündeki taahhütler: tek sayfalık aylık rapor, her ay tek ana öncelik, kimlerle çalışmadığınız.
 - KVKK metni bir hukukçuya okutulmadı. Cloudflare üzerinden yurt dışına aktarım ihtimali metne eklendi.
+- Open-Meteo'nun ticari kullanım koşulu (bölüm 3, Hava kaynağı).
+- Randevu kartındaki "ofiste kahve" ifadesi: ziyaretçi ağırlayabileceğiniz bir ofis yoksa değiştirin.
+- Sitede iki WhatsApp numarası var: sabit düğme 0531 831 37 84, sayfa içi düğmeler ve form mesajları 0546 229 94 22.
 - Gerçek bir telefonda hız ölçülmedi.
 - Köprü gerçek Chobi Flow'a karşı çalıştırılmadı; bölüm 4'teki B adımı sizde.

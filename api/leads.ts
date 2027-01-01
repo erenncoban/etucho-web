@@ -17,6 +17,8 @@ export interface Ortam {
 }
 
 const GIRDI_SINIRI = 64 * 1024;
+/** site.js içindeki EN_AZ_MS ile aynı */
+const EN_AZ_MS = 2000;
 const KAYIT_SURESI = 60 * 60 * 24 * 180;
 const IZ = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "gclid", "fbclid", "ttclid"];
 
@@ -75,7 +77,9 @@ export async function leadsIsle(req: Request, env: Ortam, araclar: Araclar = VAR
     if (!j || typeof j !== "object" || Array.isArray(j)) throw 0;
   } catch { return hata(400, "invalid_json"); }
 
-  if (j.website_url) return yanit(202, { data: null }); // bot tuzağı: bota başarı görünür, kayıt açılmaz
+  // Bot tuzağı: gizli alan doluysa ya da form 2 saniyeden hızlı gönderildiyse bota başarı görünür, kayıt açılmaz.
+  const tuzak = j.website_url ? "honeypot" : !(typeof j.sure_ms === "number" && j.sure_ms >= EN_AZ_MS) ? "too_fast" : "";
+  if (tuzak) { log(JSON.stringify({ olay: "lead", sonuc: tuzak })); return yanit(202, { data: null }); }
   if (j.kvkk !== true) return hata(422, "validation_error", { fields: ["kvkk"] });
 
   const girdi = girdiOku(j);

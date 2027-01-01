@@ -5,6 +5,7 @@
   "engines": { "node": ">=22.18" },
   "scripts": {
     "dev": "node scripts/yerel.ts",
+    "build": "node scripts/meta.ts && node --test tests/*.test.ts",
     "test": "node --test tests/*.test.ts",
     "dogrula": "node scripts/dogrula.ts"
   }

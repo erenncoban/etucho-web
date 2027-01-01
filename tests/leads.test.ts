@@ -6,7 +6,7 @@ import { HIZMET_ESLEME, IZINLI_HIZMETLER, VARSAYILAN_ARACLAR, butceKurus, leadAd
 import { sahteChobi, semaHatalari } from "./sahte-chobi.ts";
 
 const SITE = "https://etucho.com";
-const FORM = { ref: "ETC-20270102-AB12", form: "fiyat-hesaplama", full_name: "Deniz Kaya", company: "", email: "Deniz@Example.com", phone: "0555 123 45 67", services: [{ id: "dijital-reklam", detay: "Meta, Google" }, { id: "web-tasarim", detay: "" }], tek_sefer: [12000, 20000], aylik: [5200, 8800], start: "hemen", channel: "whatsapp", message: "Merhaba", tracking: { utm_source: "google", kotu: "x" }, page: "https://etucho.com/", kvkk: true, bilinmeyen: 1 };
+const FORM = { ref: "ETC-20270102-AB12", form: "fiyat-hesaplama", full_name: "Deniz Kaya", company: "", email: "Deniz@Example.com", phone: "0555 123 45 67", services: [{ id: "dijital-reklam", detay: "Meta, Google" }, { id: "web-tasarim", detay: "" }], tek_sefer: [12000, 20000], aylik: [5200, 8800], start: "hemen", channel: "whatsapp", message: "Merhaba", tracking: { utm_source: "google", kotu: "x" }, page: "https://etucho.com/", kvkk: true, sure_ms: 8000, bilinmeyen: 1 };
 
 async function kur(ek: Partial<Ortam> = {}) {
   const c = await sahteChobi(), loglar: string[] = [], bekleme: number[] = [], kv = new Map<string, string>();
@@ -108,4 +108,13 @@ test("telefon, bütçe, eşleme ve adres", () => {
   assert.equal(butceKurus([50000, 50000], null), 5_000_000); assert.equal(butceKurus(null, null), null);
   assert.deepEqual(Object.values(HIZMET_ESLEME).sort(), [...IZINLI_HIZMETLER].sort());
   assert.equal(leadAdresi("https://x.test/api/v1/"), "https://x.test/api/v1/leads"); assert.throws(() => leadAdresi("http://x.test"));
+});
+
+test("bot tuzağı: gizli alan dolu ya da 2 saniyeden hızlıysa kayıt açılmaz, logda kişisel veri yok", async () => {
+  const { c, gonder, loglar } = await kur();
+  for (const ek of [{ website_url: "http://spam.example" }, { sure_ms: 1999 }, { sure_ms: undefined }, { sure_ms: "9000" }, { sure_ms: -1 }]) {
+    const r = await gonder({ ...FORM, ...ek }); assert.equal(r.status, 202); assert.deepEqual(await r.json(), { data: null });
+  }
+  assert.equal(c.istekler.length, 0); assert.match(loglar.join(), /honeypot/); assert.match(loglar.join(), /too_fast/); assert.doesNotMatch(loglar.join(), /Deniz|spam/);
+  assert.equal((await gonder({ ...FORM, sure_ms: 2000 })).status, 201); assert.doesNotMatch(c.istekler[0].body, /sure_ms/);
 });
